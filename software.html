@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Software Development</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="./assets/css/index.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #fff;
+    }
+    .blue-section {
+      background: #ff7a00;
+      color: #fff;
+      text-align: center;
+      padding: 70px 0 60px;
+      font-weight: bold;
+      font-size: 2.8rem;
+      letter-spacing: 1px;
+    }
+    .white-section,
+    .framework-section,
+    .tech-section,
+    .domain-section {
+      background: #fff !important;
+      width: 100vw;
+      margin: 0;
+      padding: 0;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .section-content {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 58px 0 50px 0;
+    }
+    .section-content h2 {
+      color: #ff7a00;
+      font-size: 2.3rem;
+      font-weight: bold;
+      margin-bottom: 28px;
+      letter-spacing: 1px;
+      text-align: left;
+    }
+    .section-content p {
+      color: #21233a;
+      font-size: 1.15rem;
+      line-height: 1.8;
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      text-align: justify;
+    }
+    .framework-container,
+    .tech-container,
+    .domain-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+      text-align: center;
+      background: #fff !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .framework-title, .tech-title, .domain-title {
+      color: #ff7a00;
+      font-size: 2.3rem;
+      font-weight: bold;
+      margin-top: 40px;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+      text-align: center;
+      background: #fff !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .framework-title { margin-bottom: 14px; margin-top: 40px; }
+    .framework-desc, .tech-desc, .domain-desc {
+      color: #21233a;
+      font-size: 1.05rem;
+      margin-bottom: 38px;
+      text-align: center;
+      background: #fff !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+ 
+    .framework-row, .tech-row, .domain-row {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      background: #fff !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .tech-row { margin-bottom: 36px; }
+    .framework-card, .tech-card, .domain-card {
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      border-radius: 0 !important;
+      width: 340px;
+      margin-bottom: 28px;
+      padding: 18px 0 32px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 350px;
+      box-sizing: border-box;
+    }
+    .framework-card img, .tech-card img {
+      width: 270px;
+      height: 162px;
+      object-fit: cover;
+      border-radius: 0 !important;
+      margin: 25px auto 18px auto;
+      display: block;
+      background: #eee;
+      box-shadow: none;
+    }
+    .framework-card h3, .tech-card h3, .domain-card h4 {
+      color: #ff7a00;
+      font-size: 1.14rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      margin-top: 0;
+      text-align: center;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .framework-card ul, .framework-card p {
+      color: #21233a;
+      font-size: 0.99rem;
+      margin: 0;
+      padding: 0 25px;
+      text-align: left;
+    }
+    .framework-card ul { padding-left: 32px; }
+    .framework-card ul li { margin-bottom: 5px; list-style: disc; }
+    .tech-card p {
+      font-size: 1rem;
+      margin: 0; padding: 0 18px;
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      word-break: break-word;
+      text-align: center;
+    }
+    .domain-card {
+      width: 340px;
+      padding: 25px 30px 22px 30px;
+      margin-bottom: 28px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: flex-start;
+      flex-direction: column;
+      min-height: 120px;
+      text-align: left;
+      border-radius: 0 !important;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    }
+    .domain-card h4 {
+      font-size: 1.07rem;
+      margin: 0 0 10px 0;
+      color: #ff7a00;
+      font-weight: 600;
+      text-align: left;
+    }
+    .domain-card p {
+      margin: 0;
+      color: #454545;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      font-weight: 400;
+      letter-spacing: 0.1px;
+      text-align: left;
+    }
+    @media (max-width: 1100px){
+      .section-content, .framework-container, .tech-container, .domain-container { padding: 0 10px; }
+      .framework-row, .tech-row, .domain-row { gap: 10px; }
+      .framework-card, .tech-card, .domain-card { width: 98vw; max-width: 370px; }
+      .framework-card img, .tech-card img { width: 99vw; max-width: 290px;}
+    }
+    @media (max-width: 730px){
+      .framework-row, .tech-row, .domain-row { flex-direction: column; align-items: center; }
+      .framework-card, .tech-card, .domain-card { width: 98vw; }
+      .framework-card img, .tech-card img { width: 98vw; max-width: 320px;}
+    }
+  header {
+                position: relative; 
+                --logo-width: 200px; 
+                --top-bar-height: 38px; 
+                --main-bar-padding-y: 12px; 
+                --main-bar-padding-x: 20px; 
+                --curve-radius: 20px; 
+                
+                --main-bar-content-height: 40px; 
+                --total-header-height: calc(var(--top-bar-height) + 2 * var(--main-bar-padding-y) + var(--main-bar-content-height)); 
+                
+                --orange-color: #f5821f; /* Changed to match page exactly */
+                --logo-radius: 8px; 
+                overflow: visible; 
+                background-color: transparent; 
+            }
+            
+            /* --- Top Bar Styling (Orange Color) --- */
+            .top-header {
+                background-color: var(--orange-color); 
+                color: white;
+                font-size: 14px; 
+                
+                margin-left: var(--logo-width); 
+                width: calc(100% - var(--logo-width)); 
+                
+                position: relative; 
+                z-index: 5;
+                height: var(--top-bar-height);
+                display: flex; 
+                align-items: center; 
+            }
+
+            /* Pseudo-element to create the negative space curve cut-out */
+            .top-header::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: calc(var(--curve-radius) * -1); 
+                width: var(--curve-radius);
+                height: var(--curve-radius); 
+                
+                background-color: var(--orange-color);
+                border-top-right-radius: var(--curve-radius);
+                z-index: 4; 
+            }
+            
+            .top-header-content {
+                display: flex;
+                justify-content: space-between; 
+                align-items: center;
+                width: 100%; 
+                padding-left: calc(var(--curve-radius) + 10px); 
+                padding-right: var(--main-bar-padding-x);
+                position: relative; 
+                z-index: 6; 
+            }
+
+            .contact-info {
+                display: flex;
+                gap: 20px;
+            }
+            
+            .contact-info a, .contact-info span {
+                color: white;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+            }
+
+            .contact-info a i, .contact-info span i {
+                margin-right: 8px;
+            }
+
+            .social-icons {
+                display: flex;
+                gap: 15px;
+            }
+            
+            .social-icons a {
+                color: white;
+                text-decoration: none;
+                font-size: 14px;
+            }
+            
+            /* --- Main Header Styling (White Bar) --- */
+            .main-header {
+                background-color: #ffffff; 
+                padding: var(--main-bar-padding-y) 0; 
+                box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); 
+                
+                margin-left: var(--logo-width); 
+                width: calc(100% - var(--logo-width));
+                
+                position: relative; 
+                z-index: 5;
+                display: flex; 
+                align-items: center; 
+                min-height: var(--main-bar-content-height);
+            }
+
+            .main-header-content {
+                display: flex;
+                justify-content: flex-end; 
+                align-items: center;
+                width: 100%; 
+            }
+
+            /* --- Info Block (Absolutely Positioned) --- */
+            .header-addons {
+                position: absolute; 
+                left: 0; 
+                top: 50%;
+                transform: translateY(-50%); 
+
+                display: flex;
+                gap: 40px; 
+                padding-left: var(--main-bar-padding-x); 
+                z-index: 6;
+                line-height: 1; 
+            }
+
+            .info-block {
+                display: flex;
+                flex-direction: column;
+                text-align: left;
+            }
+
+            .info-block strong {
+                font-size: 17px; 
+                font-weight: bold;
+                color: var(--orange-color); 
+                /* CRITICAL FIX: Increased line height to create necessary vertical space */
+                line-height: 1.25; 
+                display: block; 
+            }
+
+            .info-block small {
+                font-size: 11px;
+                color: #666; 
+                /* CRITICAL FIX: Increased line height to create necessary vertical space */
+                line-height: 1.25; 
+                display: block;
+            }
+
+            /* --- ABSOLUTELY POSITIONED LOGO CONTAINER --- */
+            .logo {
+                position: absolute;
+                top: 0; 
+                left: 0; 
+                background-color: #ffffff; 
+                
+                width: var(--logo-width); 
+                height: var(--total-header-height); 
+                
+                z-index: 10; 
+                box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); 
+                
+                display: flex;
+                justify-content: center;
+                align-items: center; 
+                
+                font-size: 24px;
+                font-weight: bold;
+                color: #1a4175; 
+                text-decoration: none;
+                
+                border-top-left-radius: var(--logo-radius); 
+            }
+
+            /* --- Navigation Menu Styling --- */
+            .nav-container {
+                display: flex;
+                align-items: center;
+                margin-left: auto; 
+                padding-right: var(--main-bar-padding-x); 
+            }
+            
+            .nav-menu {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                display: flex;
+                gap: 30px; 
+                align-items: center; 
+            }
+            
+            /* Parent list item for dropdown to manage hover state */
+            .nav-menu > li {
+                list-style: none;
+                height: var(--main-bar-content-height); 
+                display: flex;
+                align-items: center;
+                position: relative; 
+                z-index: 15; 
+                padding-bottom: 2px;
+            }
+
+            .nav-menu > li > a {
+                text-decoration: none;
+                color: #333; 
+                font-weight: 500;
+                font-size: 14px; 
+                transition: color 0.3s;
+                white-space: nowrap;
+                
+                position: relative;
+                
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center; 
+                line-height: 1.1; 
+                padding-bottom: 0; 
+                padding-top: 5px; 
+                padding-right: 15px; 
+            }
+
+            .nav-menu > li > a i {
+                font-size: 20px; 
+                margin-bottom: 2px; 
+                color: var(--orange-color); 
+            }
+
+            .nav-menu > li > a:hover {
+                color: #1a4175; 
+            }
+            
+            .nav-menu > li > a:hover i {
+                color: #1a4175; 
+            }
+
+            /* Dropdown Arrow Styling */
+            .nav-menu > li > a.dropdown::after {
+                content: '\f078'; 
+                font-family: 'Font Awesome 6 Free'; 
+                font-weight: 900; 
+                font-size: 9px; 
+                color: #333; 
+                
+                position: absolute;
+                top: 50%; 
+                right: 0; 
+                transform: translateY(-50%); 
+                line-height: 1;
+            }
+            
+            .nav-menu > li:hover > a.dropdown::after {
+                color: #1a4175; 
+            }
+            
+            /* --- Dropdown Menu Styles --- */
+            .dropdown-menu {
+                list-style: none;
+                padding: 10px 0;
+                margin: 0;
+                position: absolute;
+                top: 100%; 
+                left: 0; 
+                min-width: 240px; 
+                background-color: #fff;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+                z-index: 20; 
+                border-radius: 4px;
+                display: none; 
+                white-space: nowrap; 
+            }
+            
+            /* Show the dropdown on hover of the parent list item */
+            .nav-menu > li:hover .dropdown-menu {
+                display: block;
+            }
+            
+            .dropdown-menu li {
+                list-style: none;
+                padding: 0;
+                height: auto;
+                display: block; 
+                position: relative;
+            }
+            
+            .dropdown-menu li a {
+                padding: 8px 20px;
+                display: block;
+                text-decoration: none;
+                color: #333;
+                font-size: 14px;
+                font-weight: normal;
+                line-height: 1.2;
+                transition: background-color 0.2s, color 0.2s;
+                flex-direction: row; 
+                justify-content: flex-start;
+                align-items: center;
+                padding-top: 8px; 
+                padding-right: 20px; 
+            }
+            
+            .dropdown-menu li a:hover {
+                background-color: #f5f5f5; 
+                color: var(--orange-color); 
+            }
+
+            /* Sub-menu styling for nested dropdowns */
+            .dropdown-menu li:hover .sub-menu {
+                display: block;
+            }
+
+            .sub-menu {
+                list-style: none;
+                padding: 10px 0;
+                margin: 0;
+                position: absolute;
+                top: 0;
+                left: 100%;
+                min-width: 200px;
+                background-color: #fff;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+                z-index: 21;
+                border-radius: 4px;
+                display: none;
+                white-space: nowrap;
+            }
+
+            .sub-menu li a {
+                padding: 8px 20px;
+                display: block;
+                text-decoration: none;
+                color: #333;
+                font-size: 14px;
+                font-weight: normal;
+                line-height: 1.2;
+                transition: background-color 0.2s, color 0.2s;
+            }
+
+            .sub-menu li a:hover {
+                background-color: #f5f5f5;
+                color: var(--orange-color);
+            }
+
+            /* Arrow for sub-menu items */
+            .dropdown-menu li.has-submenu > a::after {
+                content: '\f054';
+                font-family: 'Font Awesome 6 Free';
+                font-weight: 900;
+                font-size: 10px;
+                color: #333;
+                position: absolute;
+                top: 50%;
+                right: 10px;
+                transform: translateY(-50%);
+            }
+
+            .dropdown-menu li.has-submenu > a:hover::after {
+                color: var(--orange-color);
+            }
+
+            /* --- Call to Action Button Styling --- */
+            .cta-button {
+                background-color: var(--orange-color); 
+                color: white;
+                padding: 10px 20px; 
+                text-decoration: none;
+                font-weight: bold;
+                border-radius: 4px;
+                transition: background-color 0.3s;
+                display: inline-flex;
+                align-items: center;
+                white-space: nowrap;
+                margin-left: 20px; 
+                font-size: 14px; 
+                height: 40px; 
+                box-sizing: border-box; 
+            }
+
+            .cta-button:hover {
+                background-color: #ff8c00; 
+            }
+
+            .cta-button i {
+                margin-left: 10px;
+            }
+            
+.site-footer {
+  background: hsl(27, 87%, 52%);
+
+  color: #ffffff;
+  padding: 26px 0;
+  margin-top: 18px;
+}
+
+.footer-links a,
+.footer-contact .value,
+.footer-locations p {
+  color: #ffffff;
+  text-decoration: none;
+  display: block;
+  margin: 6px 0;
+}
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.site-footer h4,
+.site-footer strong {
+  color: #ffffff;
+}
+
+.copyright {
+  text-align: center;
+  padding-top: 12px;
+
+  color: #ffffff;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: 18px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+  padding: 0 12px;
+}
+.footer-brand img.footer-logo {
+  height: 46px;
+  margin-bottom: 10px;
+}
+
+.fade-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: all 0.8s ease;
+}
+.fade-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+<div class="orange-bar" style="justify-content: center; align-items: center;">
+<div class="top-bar-content">
+<div class="contact-section">
+<a href="#" class="contact-item">
+<i class="fas fa-map-marker-alt"></i>
+<span>Hyderabad</span>
+</a>
+<a href="mailto:info@VcloudNxpert.com" class="contact-item">
+<i class="fas fa-envelope"></i>
+<span>info@VcloudNxpert.com</span>
+</a>
+<span class="contact-item">
+<i class="fas fa-phone-alt"></i>
+<span>+91-7330638274</span>
+</span>
+</div>
+<div class="social-section">
+<a href="#" class="social-item"><i class="fab fa-linkedin-in"></i></a>
+<a href="#" class="social-item"><i class="fa-brands fa-instagram"></i></a>
+<a href="#" class="social-item"><i class="fab fa-facebook-f"></i></a>
+</div>
+</div>
+</div>
+
+<div class="header-main">
+<div class="logo-section">
+<a href="./index.html">
+<img src="./img/logo-new.png" alt="VCloudNxpert Logo">
+</a>
+</div>
+
+<div class="info-blocks">
+<div class="info-block">
+<span class="info-title">Industry<br>Standard</span>
+<span class="info-subtitle">ISO/IEC 27001:2022</span>
+</div>
+<div class="info-block">
+<span class="info-title">Trusted By</span>
+<span class="info-subtitle">50+<br>Enterprises</span>
+</div>
+</div>
+
+<div class="nav-area">
+<nav class="main-nav">
+<div class="nav-item">
+<a href="./index.html" class="nav-link">
+<i class="fas fa-home"></i><span>Home</span>
+</a>
+</div>
+
+<div class="nav-item">
+<a href="./about.html" class="nav-link">
+<i class="fas fa-users"></i><span>About Us</span>
+</a>
+</div>
+
+<div class="nav-item">
+<a href="#" class="nav-link dropdown">
+<i class="fas fa-briefcase"></i><span>Services</span>
+</a>
+<ul class="dropdown-menu">
+<li class="dropdown-item">
+<a href="#" class="dropdown-link has-submenu">IT Services</a>
+<ul class="submenu">
+<li><a href="./software.html" class="submenu-link">Software Development</a></li>
+<li><a href="./Artificialintelligence.html" class="submenu-link">Artificial Intelligence</a></li>
+<li><a href="./Web Development.html" class="submenu-link">Web Development</a></li>
+<li><a href="./UI/UX Design.html" class="submenu-link">UI/UX Design</a></li>
+<li><a href="./CMS Development.html" class="submenu-link">CMS Development</a></li>
+<li><a href="./DevOps Services.html" class="submenu-link">DevOps Services</a></li>
+<li><a href="./IT Support Services.html" class="submenu-link">IT Support Services</a></li>
+<li><a href="./Quality Assurance.html" class="submenu-link">Quality Assurance</a></li>
+</ul>
+</li>
+<li class="dropdown-item">
+<a href="#" class="dropdown-link has-submenu">NON-IT Services</a>
+<ul class="submenu">
+<li><a href="./Production.html" class="submenu-link">Project Management</a></li>
+<li><a href="./BusinessAnalyst.html" class="submenu-link">Business Analysis</a></li>
+<li><a href="./Digital Marketing.html" class="submenu-link">Digital Marketing</a></li>
+<li><a href="./Content Creation.html" class="submenu-link">Content Creation</a></li>
+<li><a href="./Brand Strategy.html" class="submenu-link">Brand Strategy</a></li>
+<li><a href="./Market Research.html" class="submenu-link">Market Research</a></li>
+<li><a href="./Business Consulting.html" class="submenu-link">Business Consulting</a></li>
+<li><a href="./Process Optimization.html" class="submenu-link">Process Optimization</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<div class="nav-item">
+<a href="#" class="nav-link dropdown">
+<i class="fas fa-industry"></i><span>Industries</span>
+</a>
+<ul class="dropdown-menu">
+<li class="dropdown-item"><a href="./Financial Services.html" class="dropdown-link">Financial Services</a></li>
+<li class="dropdown-item"><a href="./Health Care.html" class="dropdown-link">Health Care</a></li>
+<li class="dropdown-item"><a href="./Education.html" class="dropdown-link">Education</a></li>
+<li class="dropdown-item"><a href="./Automotive.html" class="dropdown-link">Automotive</a></li>
+<li class="dropdown-item"><a href="./Logistics.html" class="dropdown-link">Logistics</a></li>
+<li class="dropdown-item"><a href="./Media & Entertainment.html" class="dropdown-link">Media & Entertainment</a></li>
+<li class="dropdown-item"><a href="./Legal Industry.html" class="dropdown-link">Legal Industry</a></li>
+<li class="dropdown-item"><a href="./Cyber Security.html" class="dropdown-link">Cyber Security</a></li>
+<li class="dropdown-item"><a href="./Telecom.html" class="dropdown-link">Telecom</a></li>
+<li class="dropdown-item"><a href="./Real Estate.html" class="dropdown-link">Real Estate</a></li>
+</ul>
+</div>
+
+<div class="nav-item">
+<a href="./contact.html" class="nav-link">
+<i class="fas fa-headset"></i><span>Contact Us</span>
+</a>
+</div>
+</nav>
+
+<a href="./contact.html" class="cta-btn">
+<span>Let's Talk</span>
+<i class="fas fa-arrow-right"></i>
+</a>
+</div>
+</div>
+</header>
+  <div class="blue-section">
+    Software Development
+  </div>
+  <div class="white-section">
+    <div class="section-content">
+      <h2>Software Development Expertise / Capabilities of RM1 Coders</h2>
+      <p>
+        At <i>VcloudNxpert</i>, we follow a mature and structured Software Development Life Cycle (SDLC) process that ensures every project is delivered with quality, efficiency, and precision. Our approach is a combination of industry best practices, modern methodologies, and hands-on expertise across multiple domains and technologies. RM1 Coders follows a well-defined Software Development Life Cycle (SDLC) to ensure successful project execution. Our approach covers all stages of development with measurable milestones and deliverables.
+      </p>
+    </div>
+  </div>
+  <div class="framework-section">
+    <div class="framework-container">
+      <div class="framework-title">Strong SDLC Framework</div>
+      <div class="framework-desc">We adopt a phase-driven development methodology that guarantees predictable outcomes:</div>
+      <div class="framework-row">
+        <div class="framework-card">
+          <img src="../home-page/images/req-analysis.jpg" alt="Requirement Analysis">
+          <h3>Requirement Analysis</h3>
+          <ul>
+            <li>Engage stakeholders to capture business objectives.</li>
+            <li>Perform gap analysis, feasibility study, and risk assessments.</li>
+            <li>Create detailed requirement specifications and user stories.</li>
+          </ul>
+        </div>
+        <div class="framework-card">
+          <img src="../home-page/images/design-arch.jpg" alt="System Design &amp; Architecture">
+          <h3>System Design &amp; Architecture</h3>
+          <ul>
+            <li>Define system architecture, database design, and integration.</li>
+            <li>Emphasis on scalability, performance, and security.</li>
+            <li>Use of UML diagrams, flowcharts, figma and design prototypes.</li>
+          </ul>
+        </div>
+        <div class="framework-card">
+          <img src="../home-page/images/dev-coding.jpg" alt="Development &amp; Coding">
+          <h3>Development &amp; Coding</h3>
+          <ul>
+            <li>Expertise in Agile, Scrum, and DevOps methodologies.</li>
+            <li>Hands-on proficiency with multiple programming languages and frameworks.</li>
+            <li>Strict adherence to coding standards, peer reviews, and version control.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="framework-row">
+        <div class="framework-card">
+          <img src="../home-page/images/testing.jpg" alt="Testing & Quality Assurance">
+          <h3>Testing & Quality Assurance</h3>
+          <ul>
+            <li>Comprehensive Unit, Integration, System, and UAT testing.</li>
+            <li>Automation testing for faster release cycles.</li>
+            <li>Continuous performance, scalability, and security testing.</li>
+          </ul>
+        </div>
+        <div class="framework-card">
+          <img src="../home-page/images/deployment.jpg" alt="Deployment & Implementation">
+          <h3>Deployment & Implementation</h3>
+          <ul>
+            <li>Seamless deployment across cloud, on-premises, and hybrid environments.</li>
+            <li>Use of CI/CD pipelines for faster, reliable releases.</li>
+            <li>Thorough rollback and disaster recovery strategies.</li>
+          </ul>
+        </div>
+        <div class="framework-card">
+          <img src="../home-page/images/maintenance.jpg" alt="Maintenance & Improvement">
+          <h3>Maintenance & Improvement</h3>
+          <ul>
+            <li>24/7 support and monitoring for mission-critical applications.</li>
+            <li>Regular updates, patches, and optimizations.</li>
+            <li>Proactive enhancements based on analytics and user feedback.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tech-section">
+    <div class="tech-container">
+      <div class="tech-title">Technical Expertise</div>
+      <div class="tech-desc">Our team excels in end-to-end software engineering with cross-platform skills:</div>
+      <div class="tech-row">
+        <div class="tech-card">
+          <img src="../home-page/images/frontened.jpg" alt="Frontend Development">
+          <h3>Frontend Development</h3>
+          <p>
+            React.js, Angular, Vue.js, Next.js,<br>
+            Express.js, Asp.net
+          </p>
+        </div>
+        <div class="tech-card">
+          <img src="../home-page/images/backened.jpg" alt="Backend Development">
+          <h3>Backend Development</h3>
+          <p>
+            Node.js, .NET, Java, Python, PHP, GoLang
+          </p>
+        </div>
+        <div class="tech-card">
+          <img src="../home-page/images/mobile.jpg" alt="Mobile Development">
+          <h3>Mobile Development</h3>
+          <p>
+            Android (Kotlin/Java), iOS (Swift), Flutter, React Native
+          </p>
+        </div>
+      </div>
+      <div class="tech-row">
+        <div class="tech-card">
+          <img src="../home-page/images/cloud.jpg" alt="Cloud & DevOps">
+          <h3>Cloud & DevOps</h3>
+          <p>
+            AWS, Azure, GCP, Kubernetes, Docker, Terraform
+          </p>
+        </div>
+        <div class="tech-card">
+          <img src="../home-page/images/databases.jpg" alt="Databases">
+          <h3>Databases</h3>
+          <p>
+            SQL Server, MySQL, PostgreSQL, MongoDB,<br>
+            Redis, Maria, Couch, Cassandra
+          </p>
+        </div>
+        <div class="tech-card">
+          <img src="../home-page/images/emerging.jpg" alt="Emerging Tech">
+          <h3>Emerging Tech</h3>
+          <p>
+            AI/ML, Blockchain, IoT, Microservices,<br>
+            OpenTelemetry
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="domain-section">
+    <div class="domain-container">
+      <div class="domain-title">Domain Expertise</div>
+      <div class="domain-desc"><span style="font-style:normal;color:#ff7a00;">RM1 Coders</span> have successfully built and delivered projects in multiple industries:</div>
+      <div class="domain-row">
+        <div class="domain-card">
+          <h4>Healthcare & Life Sciences</h4>
+          <p>Hospital Management, Vaccination Systems, eVIN, COWIN, Telemedicine (Remote consultation).</p>
+        </div>
+        <div class="domain-card">
+          <h4>Banking Financial Service and Insurance</h4>
+          <p>Secure payment gateways, fund management, compliance apps.</p>
+        </div>
+        <div class="domain-card">
+          <h4>Retail & Ecommerce</h4>
+          <p>Online stores, marketplaces, inventory & order tracking.</p>
+        </div>
+      </div>
+      <div class="domain-row">
+        <div class="domain-card">
+          <h4>Telecom & IT</h4>
+          <p>High-volume distributed systems with millions of transactions.</p>
+        </div>
+        <div class="domain-card">
+          <h4>Government & Public Sector</h4>
+          <p>Large-scale citizen-facing applications.</p>
+        </div>
+        <div class="domain-card">
+          <h4>Education & Training</h4>
+          <p>LMS, e-learning portals, digital classrooms.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+   <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img
+          src="../images/logo-new.png"
+          alt="VCloudNxpert Logo"
+          class="footer-logo"
+        />
+        <p>
+          VCloudNxpert is a pioneering force in software development and
+          technology services, transforming ideas into impactful solutions.
+        </p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="./index.html">Home</a>
+        <a href="./about.html">About Us</a>
+        <a href="./contact.html">Contact Us</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact No</h4>
+        <div class="value">+91-9059215511</div>
+        <h4>Email Id</h4>
+        <div class="value">support@vcloudnxpert.com</div>
+      </div>
+      <div class="footer-locations">
+        <h4>India</h4>
+        <strong>Hyderabad</strong>
+        <p>
+          Jain sadguru image's capital park 303B, VIP Hills, Jaihind Enclave,
+          Madhapur, Hyderabad - 500081.
+        </p>
+        <strong>Bangalore</strong>
+        <p>
+          2nd floor, Munireddy layout, Lakshmi naryana colony, Bangalore -
+          560068.
+        </p>
+      </div>
+    </div>
+    <div class="copyright">
+      © <span id="year"></span> VCloudNxpert — All rights reserved.
+    </div>
+    <h4 style="margin-left: 500px; margin-top: 18px;">Delivering innovative IT solutions since 2021.</h4>
+  </footer>
+</body>
+</html>
+ 
+ 
+ 

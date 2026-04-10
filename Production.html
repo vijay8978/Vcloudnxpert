@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production Engineer - VcloudNxpert</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./assets/css/index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ff7a00; 
+            --secondary-color: #f85d23; 
+            --text-color: #1F2937;
+            --light-bg: #F9FAFB; 
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-color);
+            background-color: white;
+        }
+        .header-bg {
+            background-color: var(--primary-color);
+        }
+        .section-title {
+            color: var(--primary-color);
+        }
+        .card {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .custom-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .custom-list li::before {
+            content: "\2022"; 
+            color: var(--secondary-color);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1.5em;
+        }
+        .text-primary {
+            color: var(--primary-color);
+        }
+        
+        .gradient-hover {
+            background-image: linear-gradient(to right, #1E3A8A, #3B82F6);
+        }
+        header {
+                position: relative; 
+                --logo-width: 200px; 
+                --top-bar-height: 38px; 
+                --main-bar-padding-y: 12px; 
+                --main-bar-padding-x: 20px; 
+                --curve-radius: 20px; 
+                
+                --main-bar-content-height: 40px; 
+                --total-header-height: calc(var(--top-bar-height) + 2 * var(--main-bar-padding-y) + var(--main-bar-content-height)); 
+                
+                --orange-color: #f5821f; /* Changed to match page exactly */
+                --logo-radius: 8px; 
+                overflow: visible; 
+                background-color: transparent; 
+            }
+            
+            /* --- Top Bar Styling (Orange Color) --- */
+            .top-header {
+                background-color: var(--orange-color); 
+                color: white;
+                font-size: 14px; 
+                
+                margin-left: var(--logo-width); 
+                width: calc(100% - var(--logo-width)); 
+                
+                position: relative; 
+                z-index: 5;
+                height: var(--top-bar-height);
+                display: flex; 
+                align-items: center; 
+            }
+
+            /* Pseudo-element to create the negative space curve cut-out */
+            .top-header::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: calc(var(--curve-radius) * -1); 
+                width: var(--curve-radius);
+                height: var(--curve-radius); 
+                
+                background-color: var(--orange-color);
+                border-top-right-radius: var(--curve-radius);
+                z-index: 4; 
+            }
+            
+            .top-header-content {
+                display: flex;
+                justify-content: space-between; 
+                align-items: center;
+                width: 100%; 
+                padding-left: calc(var(--curve-radius) + 10px); 
+                padding-right: var(--main-bar-padding-x);
+                position: relative; 
+                z-index: 6; 
+            }
+
+            .contact-info {
+                display: flex;
+                gap: 20px;
+            }
+            
+            .contact-info a, .contact-info span {
+                color: white;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+            }
+
+            .contact-info a i, .contact-info span i {
+                margin-right: 8px;
+            }
+
+            .social-icons {
+                display: flex;
+                gap: 15px;
+            }
+            
+            .social-icons a {
+                color: white;
+                text-decoration: none;
+                font-size: 14px;
+            }
+            
+            /* --- Main Header Styling (White Bar) --- */
+            .main-header {
+                background-color: #ffffff; 
+                padding: var(--main-bar-padding-y) 0; 
+                box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); 
+                
+                margin-left: var(--logo-width); 
+                width: calc(100% - var(--logo-width));
+                
+                position: relative; 
+                z-index: 5;
+                display: flex; 
+                align-items: center; 
+                min-height: var(--main-bar-content-height);
+            }
+
+            .main-header-content {
+                display: flex;
+                justify-content: flex-end; 
+                align-items: center;
+                width: 100%; 
+            }
+
+            /* --- Info Block (Absolutely Positioned) --- */
+            .header-addons {
+                position: absolute; 
+                left: 0; 
+                top: 50%;
+                transform: translateY(-50%); 
+
+                display: flex;
+                gap: 40px; 
+                padding-left: var(--main-bar-padding-x); 
+                z-index: 6;
+                line-height: 1; 
+            }
+
+            .info-block {
+                display: flex;
+                flex-direction: column;
+                text-align: left;
+            }
+
+            .info-block strong {
+                font-size: 17px; 
+                font-weight: bold;
+                color: var(--orange-color); 
+                /* CRITICAL FIX: Increased line height to create necessary vertical space */
+                line-height: 1.25; 
+                display: block; 
+            }
+
+            .info-block small {
+                font-size: 11px;
+                color: #666; 
+                /* CRITICAL FIX: Increased line height to create necessary vertical space */
+                line-height: 1.25; 
+                display: block;
+            }
+
+            /* --- ABSOLUTELY POSITIONED LOGO CONTAINER --- */
+            .logo {
+                position: absolute;
+                top: 0; 
+                left: 0; 
+                background-color: #ffffff; 
+                
+                width: var(--logo-width); 
+                height: var(--total-header-height); 
+                
+                z-index: 10; 
+                box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); 
+                
+                display: flex;
+                justify-content: center;
+                align-items: center; 
+                
+                font-size: 24px;
+                font-weight: bold;
+                color: #1a4175; 
+                text-decoration: none;
+                
+                border-top-left-radius: var(--logo-radius); 
+            }
+
+            /* --- Navigation Menu Styling --- */
+            .nav-container {
+                display: flex;
+                align-items: center;
+                margin-left: auto; 
+                padding-right: var(--main-bar-padding-x); 
+            }
+            
+            .nav-menu {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                display: flex;
+                gap: 30px; 
+                align-items: center; 
+            }
+            
+            /* Parent list item for dropdown to manage hover state */
+            .nav-menu > li {
+                list-style: none;
+                height: var(--main-bar-content-height); 
+                display: flex;
+                align-items: center;
+                position: relative; 
+                z-index: 15; 
+                padding-bottom: 2px;
+            }
+
+            .nav-menu > li > a {
+                text-decoration: none;
+                color: #333; 
+                font-weight: 500;
+                font-size: 14px; 
+                transition: color 0.3s;
+                white-space: nowrap;
+                
+                position: relative;
+                
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center; 
+                line-height: 1.1; 
+                padding-bottom: 0; 
+                padding-top: 5px; 
+                padding-right: 15px; 
+            }
+
+            .nav-menu > li > a i {
+                font-size: 20px; 
+                margin-bottom: 2px; 
+                color: var(--orange-color); 
+            }
+
+            .nav-menu > li > a:hover {
+                color: #1a4175; 
+            }
+            
+            .nav-menu > li > a:hover i {
+                color: #1a4175; 
+            }
+
+            /* Dropdown Arrow Styling */
+            .nav-menu > li > a.dropdown::after {
+                content: '\f078'; 
+                font-family: 'Font Awesome 6 Free'; 
+                font-weight: 900; 
+                font-size: 9px; 
+                color: #333; 
+                
+                position: absolute;
+                top: 50%; 
+                right: 0; 
+                transform: translateY(-50%); 
+                line-height: 1;
+            }
+            
+            .nav-menu > li:hover > a.dropdown::after {
+                color: #1a4175; 
+            }
+            
+            /* --- Dropdown Menu Styles --- */
+            .dropdown-menu {
+                list-style: none;
+                padding: 10px 0;
+                margin: 0;
+                position: absolute;
+                top: 100%; 
+                left: 0; 
+                min-width: 240px; 
+                background-color: #fff;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+                z-index: 20; 
+                border-radius: 4px;
+                display: none; 
+                white-space: nowrap; 
+            }
+            
+            /* Show the dropdown on hover of the parent list item */
+            .nav-menu > li:hover .dropdown-menu {
+                display: block;
+            }
+            
+            .dropdown-menu li {
+                list-style: none;
+                padding: 0;
+                height: auto;
+                display: block; 
+                position: relative;
+            }
+            
+            .dropdown-menu li a {
+                padding: 8px 20px;
+                display: block;
+                text-decoration: none;
+                color: #333;
+                font-size: 14px;
+                font-weight: normal;
+                line-height: 1.2;
+                transition: background-color 0.2s, color 0.2s;
+                flex-direction: row; 
+                justify-content: flex-start;
+                align-items: center;
+                padding-top: 8px; 
+                padding-right: 20px; 
+            }
+            
+            .dropdown-menu li a:hover {
+                background-color: #f5f5f5; 
+                color: var(--orange-color); 
+            }
+
+            /* Sub-menu styling for nested dropdowns */
+            .dropdown-menu li:hover .sub-menu {
+                display: block;
+            }
+
+            .sub-menu {
+                list-style: none;
+                padding: 10px 0;
+                margin: 0;
+                position: absolute;
+                top: 0;
+                left: 100%;
+                min-width: 200px;
+                background-color: #fff;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+                z-index: 21;
+                border-radius: 4px;
+                display: none;
+                white-space: nowrap;
+            }
+
+            .sub-menu li a {
+                padding: 8px 20px;
+                display: block;
+                text-decoration: none;
+                color: #333;
+                font-size: 14px;
+                font-weight: normal;
+                line-height: 1.2;
+                transition: background-color 0.2s, color 0.2s;
+            }
+
+            .sub-menu li a:hover {
+                background-color: #f5f5f5;
+                color: var(--orange-color);
+            }
+
+            /* Arrow for sub-menu items */
+            .dropdown-menu li.has-submenu > a::after {
+                content: '\f054';
+                font-family: 'Font Awesome 6 Free';
+                font-weight: 900;
+                font-size: 10px;
+                color: #333;
+                position: absolute;
+                top: 50%;
+                right: 10px;
+                transform: translateY(-50%);
+            }
+
+            .dropdown-menu li.has-submenu > a:hover::after {
+                color: var(--orange-color);
+            }
+
+            /* --- Call to Action Button Styling --- */
+            .cta-button {
+                background-color: var(--orange-color); 
+                color: white;
+                padding: 10px 20px; 
+                text-decoration: none;
+                font-weight: bold;
+                border-radius: 4px;
+                transition: background-color 0.3s;
+                display: inline-flex;
+                align-items: center;
+                white-space: nowrap;
+                margin-left: 20px; 
+                font-size: 14px; 
+                height: 40px; 
+                box-sizing: border-box; 
+            }
+
+            .cta-button:hover {
+                background-color: #ff8c00; 
+            }
+
+            .cta-button i {
+                margin-left: 10px;
+            }
+            
+.site-footer {
+  background: hsl(27, 87%, 52%);
+
+  color: #ffffff;
+  padding: 26px 0;
+  margin-top: 18px;
+}
+
+.footer-links a,
+.footer-contact .value,
+.footer-locations p {
+  color: #ffffff;
+  text-decoration: none;
+  display: block;
+  margin: 6px 0;
+}
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.site-footer h4,
+.site-footer strong {
+  color: #ffffff;
+}
+
+.copyright {
+  text-align: center;
+  padding-top: 12px;
+
+  color: #ffffff;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: 18px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+  padding: 0 12px;
+}
+.footer-brand img.footer-logo {
+  height: 46px;
+  margin-bottom: 10px;
+}
+
+.fade-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: all 0.8s ease;
+}
+.fade-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+    </style>
+</head>
+<body>
+      <header>
+<div class="orange-bar" style="justify-content: center; align-items: center;">
+<div class="top-bar-content">
+<div class="contact-section">
+<a href="#" class="contact-item">
+<i class="fas fa-map-marker-alt"></i>
+<span>Hyderabad</span>
+</a>
+<a href="mailto:info@VcloudNxpert.com" class="contact-item">
+<i class="fas fa-envelope"></i>
+<span>info@VcloudNxpert.com</span>
+</a>
+<span class="contact-item">
+<i class="fas fa-phone-alt"></i>
+<span>+91-7330638274</span>
+</span>
+</div>
+<div class="social-section">
+<a href="#" class="social-item"><i class="fab fa-linkedin-in"></i></a>
+<a href="#" class="social-item"><i class="fa-brands fa-instagram"></i></a>
+<a href="#" class="social-item"><i class="fab fa-facebook-f"></i></a>
+</div>
+</div>
+</div>
+
+<div class="header-main">
+<div class="logo-section">
+<a href="./index.html">
+<img src="./img/logo-new.png" alt="VCloudNxpert Logo">
+</a>
+</div>
+
+<div class="info-blocks">
+<div class="info-block">
+<span class="info-title">Industry<br>Standard</span>
+<span class="info-subtitle">ISO/IEC 27001:2022</span>
+</div>
+<div class="info-block">
+<span class="info-title">Trusted By</span>
+<span class="info-subtitle">50+<br>Enterprises</span>
+</div>
+</div>
+
+<div class="nav-area">
+<nav class="main-nav">
+<div class="nav-item">
+<a href="./index.html" class="nav-link">
+<i class="fas fa-home"></i><span>Home</span>
+</a>
+</div>
+
+<div class="nav-item">
+<a href="./about.html" class="nav-link">
+<i class="fas fa-users"></i><span>About Us</span>
+</a>
+</div>
+
+<div class="nav-item">
+<a href="#" class="nav-link dropdown">
+<i class="fas fa-briefcase"></i><span>Services</span>
+</a>
+<ul class="dropdown-menu">
+<li class="dropdown-item">
+<a href="#" class="dropdown-link has-submenu">IT Services</a>
+<ul class="submenu">
+<li><a href="./software.html" class="submenu-link">Software Development</a></li>
+<li><a href="./Artificialintelligence.html" class="submenu-link">Artificial Intelligence</a></li>
+<li><a href="./Web Development.html" class="submenu-link">Web Development</a></li>
+<li><a href="./UI/UX Design.html" class="submenu-link">UI/UX Design</a></li>
+<li><a href="./CMS Development.html" class="submenu-link">CMS Development</a></li>
+<li><a href="./DevOps Services.html" class="submenu-link">DevOps Services</a></li>
+<li><a href="./IT Support Services.html" class="submenu-link">IT Support Services</a></li>
+<li><a href="./Quality Assurance.html" class="submenu-link">Quality Assurance</a></li>
+</ul>
+</li>
+<li class="dropdown-item">
+<a href="#" class="dropdown-link has-submenu">NON-IT Services</a>
+<ul class="submenu">
+<li><a href="./Production.html" class="submenu-link">Project Management</a></li>
+<li><a href="./BusinessAnalyst.html" class="submenu-link">Business Analysis</a></li>
+<li><a href="./Digital Marketing.html" class="submenu-link">Digital Marketing</a></li>
+<li><a href="./Content Creation.html" class="submenu-link">Content Creation</a></li>
+<li><a href="./Brand Strategy.html" class="submenu-link">Brand Strategy</a></li>
+<li><a href="./Market Research.html" class="submenu-link">Market Research</a></li>
+<li><a href="./Business Consulting.html" class="submenu-link">Business Consulting</a></li>
+<li><a href="./Process Optimization.html" class="submenu-link">Process Optimization</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<div class="nav-item">
+<a href="#" class="nav-link dropdown">
+<i class="fas fa-industry"></i><span>Industries</span>
+</a>
+<ul class="dropdown-menu">
+<li class="dropdown-item"><a href="./Financial Services.html" class="dropdown-link">Financial Services</a></li>
+<li class="dropdown-item"><a href="./Health Care.html" class="dropdown-link">Health Care</a></li>
+<li class="dropdown-item"><a href="./Education.html" class="dropdown-link">Education</a></li>
+<li class="dropdown-item"><a href="./Automotive.html" class="dropdown-link">Automotive</a></li>
+<li class="dropdown-item"><a href="./Logistics.html" class="dropdown-link">Logistics</a></li>
+<li class="dropdown-item"><a href="./Media & Entertainment.html" class="dropdown-link">Media & Entertainment</a></li>
+<li class="dropdown-item"><a href="./Legal Industry.html" class="dropdown-link">Legal Industry</a></li>
+<li class="dropdown-item"><a href="./Cyber Security.html" class="dropdown-link">Cyber Security</a></li>
+<li class="dropdown-item"><a href="./Telecom.html" class="dropdown-link">Telecom</a></li>
+<li class="dropdown-item"><a href="./Real Estate.html" class="dropdown-link">Real Estate</a></li>
+</ul>
+</div>
+
+<div class="nav-item">
+<a href="./contact.html" class="nav-link">
+<i class="fas fa-headset"></i><span>Contact Us</span>
+</a>
+</div>
+</nav>
+
+<a href="./contact.html" class="cta-btn">
+<span>Let's Talk</span>
+<i class="fas fa-arrow-right"></i>
+</a>
+</div>
+</div>
+</header>
+    <header class="header-bg py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-white">Production Engineer</h1>
+        </div>
+    </header>
+
+    <section class="py-16">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-center mb-10 text-primary">
+                Operational Excellence / Capabilities of VcloudNxpert
+            </h2>
+            <div class="lg:flex lg:space-x-12 items-start">
+                <div class=" mb-8 lg:mb-0">
+                    <p class="text-lg leading-relaxed">
+                        At VcloudNxpert, we implement a structured Operational Excellence Framework (OEF) that ensures every product lifecycle stage is optimized for quality, efficiency, and cost-effectiveness. Our approach integrates industry best practices, Lean Manufacturing methodologies, and hands-on expertise across multiple production domains. We follow a defined OEF to ensure flawless product launch and sustainable performance, covering all stages of production with measurable milestones and deliverables.
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-center mb-12 section-title">
+                Strong Operational Excellence Framework
+            </h2>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
+                We adopt a process-driven methodology that guarantees predictable outcomes, quality control, and optimized resource utilization across all manufacturing and delivery stages.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <div class="card p-6 rounded-xl bg-white text-center">
+                    <div class="h-48 mb-4 rounded-lg overflow-hidden flex items-center justify-center">
+                        <img src="../home-page/images/Po.jpg" alt="Process Design and Architecture" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">Process Optimization & Design</h3>
+                    <ul class="text-left text-gray-600 space-y-2 custom-list px-6">
+                        <li>Conduct time and motion studies for efficiency.</li>
+                        <li>Define lean manufacturing principles and workflows.</li>
+                        <li>Develop and maintain Standard Operating Procedures (SOPs).</li>
+                    </ul>
+                </div>
+
+                <div class="card p-6 rounded-xl bg-white text-center">
+                    <div class="h-48 mb-4 rounded-lg overflow-hidden flex items-center justify-center">
+                        <img src="../home-page/images/Pe&Co.jpg" alt="Production Execution and Control" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">Production Execution & Control</h3>
+                    <ul class="text-left text-gray-600 space-y-2 custom-list px-6">
+                        <li>Oversee daily production schedules and capacity planning.</li>
+                        <li>Implement automated quality control (QC) checkpoints.</li>
+                        <li>Manage material flow and inventory optimization (JIT/Kanban).</li>
+                    </ul>
+                </div>
+
+                <div class="card p-6 rounded-xl bg-white text-center">
+                    <div class="h-48 mb-4 rounded-lg overflow-hidden flex items-center justify-center">
+                        <img src="../home-page/images/6sigma.jpg" alt="Quality Assurance and Six Sigma" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">Quality Assurance & Six Sigma</h3>
+                    <ul class="text-left text-gray-600 space-y-2 custom-list px-6">
+                        <li>Perform root cause analysis (RCA) on production defects.</li>
+                        <li>Apply Six Sigma and Statistical Process Control (SPC) methods.</li>
+                        <li>Ensure final product compliance with industry standards.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-center mb-12 section-title">
+                Technical Expertise in Production
+            </h2>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
+                Our team is skilled in applying various technical domains to optimize and modernize manufacturing and operational environments.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card p-6 rounded-xl bg-white text-center">
+                    <div class="h-48 mb-4 rounded-lg overflow-hidden flex items-center justify-center">
+                        <img src="../home-page/images/robotics.jpg" alt="Industrial Automation and Robotics" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">Automation & Robotics</h3>
+                    <p class="text-gray-600">PLC Programming, SCADA Systems, Robotic Process Automation (RPA), Sensor Integration, and Automated Assembly Lines.</p>
+                </div>
+
+                <div class="card p-6 rounded-xl bg-white text-center">
+                    <div class="h-48 mb-4 rounded-lg overflow-hidden flex items-center justify-center">
+                        <img src="../home-page/images/IIOT.jpg" alt="Industrial IoT and Data Analytics" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">IIoT & Data Analytics</h3>
+                    <p class="text-gray-600">Real-time performance monitoring, Predictive Maintenance models, OEE (Overall Equipment Effectiveness) tracking, and data visualization.</p>
+                </div>
+
+                <div class="card p-6 rounded-xl bg-white text-center">
+                    <div class="h-48 mb-4 rounded-lg overflow-hidden flex items-center justify-center">
+                        <img src="../home-page/images/SupplyChain.jpg" alt="Supply Chain and Logistics Optimization" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">Supply Chain & Logistics Optimization</h3>
+                    <p class="text-gray-600">Warehouse Management Systems (WMS), route optimization, demand forecasting, and inventory control techniques.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-primary mb-10">
+                Why VcloudNxpert?
+            </h2>
+
+            <div class="lg:flex lg:space-x-12 items-center">
+
+                <div class="lg:w-2/3 mb-8 lg:mb-0">
+                    <ul class="text-lg leading-relaxed space-y-4 custom-list">
+                        <li>Proven experience in optimizing large-scale production facilities, resulting in measurable cost reductions and efficiency gains.</li>
+                        <li>Highly skilled workforce with hands-on expertise in advanced automation technologies and Lean/Six Sigma practices.</li>
+                        <li>A focus on safety, sustainability, and robust operational stability, ensuring continuity and risk mitigation.</li>
+                        <li>Strong focus on scalability, reliability, and security of industrial control systems (ICS).</li>
+                        <li>Commitment to continuous improvement and a customer-centric partnership approach.</li>
+                    </ul>
+                </div>
+                <div class="lg:w-1/3">
+                    <img src="../home-page/images/people.jpg" alt="Manufacturing Excellence in a Factory" class="rounded-lg shadow-xl w-full h-auto object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-center mb-6 section-title">
+                Domain Expertise
+            </h2>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
+                VcloudNxpert has successfully implemented production and operational projects in multiple demanding industries.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <div class="card p-6 rounded-xl bg-white text-center">
+                    <h3 class="text-xl font-bold text-primary mb-3">Automotive & Heavy Machinery</h3>
+                    <p class="text-gray-600">Assembly line balancing, robotic welding, supply chain synchronization, and quality inspection systems.</p>
+                </div>
+
+                <div class="card p-6 rounded-xl bg-white text-center">
+                    <h3 class="text-xl font-bold text-primary mb-3">Consumer Packaged Goods (CPG)</h3>
+                    <p class="text-gray-600">High-speed packaging optimization, batch process control, hygiene standards compliance, and inventory management.</p>
+                </div>
+
+                <div class="card p-6 rounded-xl bg-white text-center">
+                    <h3 class="text-xl font-bold text-primary mb-3">Energy & Utilities</h3>
+                    <p class="text-gray-600">Plant performance monitoring, preventative maintenance scheduling, and SCADA system security and reliability.</p>
+                </div>
+
+                <div class="card p-6 rounded-xl bg-white text-center">
+                    <h3 class="text-xl font-bold text-primary mb-3">Pharmaceuticals & BioTech</h3>
+                    <p class="text-gray-600">Validation processes (FDA/GMP), temperature and environmental control systems, and regulatory compliance tracking.</p>
+                </div>
+                
+                <div class="card p-6 rounded-xl bg-white text-center">
+                    <h3 class="text-xl font-bold text-primary mb-3">Metals & Mining</h3>
+                    <p class="text-gray-600">Process flow simulation, heavy equipment maintenance planning, and resource extraction efficiency.</p>
+                </div>
+
+                <div class="card p-6 rounded-xl bg-white text-center">
+                    <h3 class="text-xl font-bold text-primary mb-3">Aerospace & Defense</h3>
+                    <p class="text-gray-600">Precision manufacturing standards, traceability systems, and complex assembly process optimization.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-primary mb-10">
+                Safety, Quality & Compliance
+            </h2>
+
+            <div class="lg:flex lg:space-x-12 items-center">
+                <div class="lg:w-1/3 mb-8 lg:mb-0">
+                    <img src="../home-page/images/inner_13.jpg" alt="Team reviewing compliance documents" class="rounded-lg shadow-xl w-full h-auto object-cover">
+                </div>
+                <div class="lg:w-2/3">
+                    <p class="text-lg leading-relaxed mb-6">
+                        We ensure our production projects adhere to global safety, quality, and regulatory compliance standards for physical operations.
+                    </p>
+                    <ul class="text-lg leading-relaxed space-y-4 custom-list">
+                        <li>ISO 9001 (Quality Management) and ISO 45001 (Occupational Health and Safety) standards.</li>
+                        <li>OSHA/Local Safety Regulations adherence and auditing processes.</li>
+                        <li>Six Sigma/Lean Certifications for process excellence.</li>
+                        <li>Strict adherence to Environmental, Social, and Governance (ESG) principles.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+     <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img
+          src="../images/logo-new.png"
+          alt="VCloudNxpert Logo"
+          class="footer-logo"
+        />
+        <p>
+          VCloudNxpert is a pioneering force in software development and
+          technology services, transforming ideas into impactful solutions.
+        </p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="./index.html">Home</a>
+        <a href="./about.html">About Us</a>
+        <a href="./contact.html">Contact Us</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact No</h4>
+        <div class="value">+91-7330638274</div>
+        <h4>Email Id</h4>
+        <div class="value">support@vcloudnxpert.com</div>
+      </div>
+      <div class="footer-locations">
+        <h4>India</h4>
+        <strong>Hyderabad</strong>
+        <p>
+          Jain sadguru image's capital park 303B, VIP Hills, Jaihind Enclave,
+          Madhapur, Hyderabad - 500081.
+        </p>
+        <strong>Bangalore</strong>
+        <p>
+          2nd floor, Munireddy layout, Lakshmi naryana colony, Bangalore -
+          560068.
+        </p>
+      </div>
+    </div>
+    <div class="copyright">
+      © <span id="year"></span> VCloudNxpert — All rights reserved.
+    </div>
+    <h4 style="margin-left: 500px; margin-top: 18px;">Delivering innovative IT solutions since 2021.</h4>
+  </footer>
+</body>
+</html>

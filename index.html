@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VcloudNxpert Coders Hub - IT Solutions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="./assets/css/index.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+<div class="orange-bar" style="justify-content: center; align-items: center;">
+<div class="top-bar-content">
+<div class="contact-section">
+<a href="#" class="contact-item">
+<i class="fas fa-map-marker-alt"></i>
+<span>Hyderabad</span>
+</a>
+<a href="mailto:info@VcloudNxpert.com" class="contact-item">
+<i class="fas fa-envelope"></i>
+<span>info@VcloudNxpert.com</span>
+</a>
+<span class="contact-item">
+<i class="fas fa-phone-alt"></i>
+<span>+91-7330638274</span>
+</span>
+</div>
+<div class="social-section">
+
+<a href="#" class="social-item"><i class="fab fa-linkedin-in"></i></a>
+<a href="#" class="social-item"><i class="fa-brands fa-instagram"></i></a>
+<a href="#" class="social-item"><i class="fab fa-facebook-f"></i></a>
+</div>
+</div>
+</div>
+
+<div class="header-main">
+<div class="logo-section">
+<a href="./index.html">
+<img src="./img/logo-new.png" alt="VCloudNxpert Logo">
+</a>
+</div>
+
+<div class="info-blocks">
+<div class="info-block">
+<span class="info-title">Industry<br>Standard</span>
+<span class="info-subtitle">ISO/IEC 27119:2021</span>
+</div>
+<div class="info-block">
+<span class="info-title">Trusted By</span>
+<span class="info-subtitle">50+<br>Enterprises</span>
+</div>
+</div>
+
+<div class="nav-area">
+<nav class="main-nav">
+<div class="nav-item">
+<a href="./index.html" class="nav-link">
+<i class="fas fa-home"></i><span>Home</span>
+</a>
+</div>
+
+<div class="nav-item">
+<a href="./about.html" class="nav-link">
+<i class="fas fa-users"></i><span>About Us</span>
+</a>
+</div>
+
+<div class="nav-item">
+<a href="#" class="nav-link dropdown">
+<i class="fas fa-briefcase"></i><span>Services</span>
+</a>
+<ul class="dropdown-menu">
+<li class="dropdown-item">
+<a href="#" class="dropdown-link has-submenu">IT Services</a>
+<ul class="submenu">
+<li><a href="./software.html" class="submenu-link">Software Development</a></li>
+<li><a href="./Artificialintelligence.html" class="submenu-link">Artificial Intelligence</a></li>
+<li><a href="./Web Development.html" class="submenu-link">Web Development</a></li>
+<li><a href="./UI/UX Design.html" class="submenu-link">UI/UX Design</a></li>
+<li><a href="./CMS Development.html" class="submenu-link">CMS Development</a></li>
+<li><a href="./DevOps Services.html" class="submenu-link">DevOps Services</a></li>
+<li><a href="./IT Support Services.html" class="submenu-link">IT Support Services</a></li>
+<li><a href="./Quality Assurance.html" class="submenu-link">Quality Assurance</a></li>
+</ul>
+</li>
+<li class="dropdown-item">
+<a href="#" class="dropdown-link has-submenu">NON-IT Services</a>
+<ul class="submenu">
+<li><a href="./Production.html" class="submenu-link">Project Management</a></li>
+<li><a href="./BusinessAnalyst.html" class="submenu-link">Business Analysis</a></li>
+<li><a href="./Digital Marketing.html" class="submenu-link">Digital Marketing</a></li>
+<li><a href="./Content Creation.html" class="submenu-link">Content Creation</a></li>
+<li><a href="./Brand Strategy.html" class="submenu-link">Brand Strategy</a></li>
+<li><a href="./Market Research.html" class="submenu-link">Market Research</a></li>
+<li><a href="./Business Consulting.html" class="submenu-link">Business Consulting</a></li>
+<li><a href="./Process Optimization.html" class="submenu-link">Process Optimization</a></li>
+</ul>
+</li>
+<li class="dropdown-item">
+<a href="./vendor.html" class="dropdown-link has-submenu">Vendor</a>
+</li>
+
+</ul>
+</div>
+
+<div class="nav-item">
+<a href="#" class="nav-link dropdown">
+<i class="fas fa-industry"></i><span>Industries</span>
+</a>
+<ul class="dropdown-menu">
+<li class="dropdown-item"><a href="./service-details.html" class="dropdown-link">Financial Services</a></li>
+<li class="dropdown-item"><a href="./service-details.html" class="dropdown-link">Health Care</a></li>
+<li class="dropdown-item"><a href="./Education.html" class="dropdown-link">Education</a></li>
+<li class="dropdown-item"><a href="./Automotive.html" class="dropdown-link">Automotive</a></li>
+<li class="dropdown-item"><a href="./Logistics.html" class="dropdown-link">Logistics</a></li>
+<li class="dropdown-item"><a href="./Media & Entertainment.html" class="dropdown-link">Media & Entertainment</a></li>
+<li class="dropdown-item"><a href="./Legal Industry.html" class="dropdown-link">Legal Industry</a></li>
+<li class="dropdown-item"><a href="./Cyber Security.html" class="dropdown-link">Cyber Security</a></li>
+<li class="dropdown-item"><a href="./Telecom.html" class="dropdown-link">Telecom</a></li>
+<li class="dropdown-item"><a href="./Real Estate.html" class="dropdown-link">Real Estate</a></li>
+</ul>
+</div>
+
+<div class="nav-item">
+<a href="./contact.html" class="nav-link">
+<i class="fas fa-headset"></i><span>Contact Us</span>
+</a>
+</div>
+</nav>
+
+<a href="./contact.html" class="cta-btn">
+<span>Let's Talk</span>
+<i class="fas fa-arrow-right"></i>
+</a>
+</div>
+</div>
+</header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img src="./img/business-people-working.jpg" alt="Background 1" class="carousel-bg active" id="bg1" />
+    <img src="./img/people-with-laptops-office.jpg" alt="Background 2" class="carousel-bg" id="bg2" />
+    <img src="./img/people-working-html-codes.jpg" alt="Background 3" class="carousel-bg" id="bg3" />
+    <div class="hero-overlay"></div>
+    <div class="hero-main-container">
+      <div class="hero-inner" id="hero-inner">
+        <span class="hero-badge" id="hero-badge"></span>
+        <span class="hero-title" id="hero-title">Smart IT Solutions For <br>Smarter Businesses</span>
+        <span class="hero-desc" id="hero-desc">
+          Empowering organizations worldwide with resilient strategies for proactive dominance — driving digital transformation through innovation and expert insight.
+        </span>
+        <div class="hero-c2a-row">
+          <a href="#contact-main">
+            <button class="hero-btn" id="hero-btn">Free Consultation</button>
+          </a>
+          
+          <a href="#sections-pad" class="hero-link" id="hero-link">How We Works</a>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-arrows">
+      <button onclick="prevBg()">&lt;</button>
+      <button onclick="nextBg()">&gt;</button>
+    </div>
+  </section>
+
+  <!-- About text / images -->
+  <section class="aboutus-section">
+    <div class="aboutus-container">
+      <h2 class="aboutus-title">About Us</h2>
+      <div class="aboutus-content">
+        <p>
+          <span class="aboutus-highlight">VcloudNxpert</span> is a pioneering force in the software development and technology services industry, committed to transforming ideas into impactful solutions across a broad spectrum of domains. Established with a vision to lead innovation, we specialize in software development projects, product development, and a wide array of services, serving industries such as Banking, Finance, Healthcare, Manufacturing, e-Commerce, Education, Logistics, and beyond. Our mission is to empower businesses and organizations by delivering cutting-edge, scalable, and customized technology solutions that address unique challenges and opportunities within each sector.
+        </p>
+        <p>
+          At the heart of <span class="aboutus-highlight">VcloudNxpert</span> lies a passion for exploring the frontiers of technology. We leverage advanced tools, frameworks, and methodologies to create software that not only meets current industry standards but also anticipates future trends. Our expertise extends to developing bespoke applications, designing robust product ecosystems, and providing end-to-end services, including system integration, maintenance, and technical support. Whether it's revolutionizing financial systems with secure fintech solutions, enhancing patient care through healthcare tech, or optimizing supply chains with manufacturing innovations, our work is driven by a deep understanding of diverse industry needs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="content-wrapper">
+      <div class="images-grid">
+        <div class="image-box image-large">
+          <img src="./img/businessman.jpg" alt="Professional businessman">
+        </div>
+        <div class="image-box image-small">
+          <img src="./img/Business Meeting.jpg" alt="Business meeting">
+        </div>
+        <div class="image-box image-small">
+          <img src="./img/Business Professional.jpg" alt="Business professional">
+        </div>
+      </div>
+
+      <div class="content-section">
+        <div class="label">Who We are</div>
+        <h1 class="main-heading">Develop Industry-Leading Solutions With Our Expert</h1>
+        <div class="tabs">
+          <button class="tab-button active" onclick="showTab('mission')">Our Mission</button>
+          <button class="tab-button" onclick="showTab('vision')">Our Vision</button>
+          <button class="tab-button" onclick="showTab('history')">Our History</button>
+        </div>
+        <div id="mission" class="tab-content active">
+          <p class="content-text">
+            "To provide cutting-edge software development and support services, fostering growth and success for our clients through technology."
+          </p>
+        </div>
+        <div id="vision" class="tab-content">
+          <p class="content-text">
+            "To be a global leader in software development, pioneering technological advancements that shape the future."
+          </p>
+        </div>
+        <div id="history" class="tab-content">
+          <p class="content-text">
+            We specialise in helping individuals and organisations regain control over their automation journey by enhancing productivity and conducting thorough process analysis before automation begins. This proactive approach enables businesses to identify bottlenecks and eliminate operational gaps, ultimately strengthening business strategies and driving sustainable growth.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-item"><div class="checkmark"></div><span class="feature-text">Innovative Solutions</span></div>
+          <div class="feature-item"><div class="checkmark"></div><span class="feature-text">User-Friendly Interface</span></div>
+          <div class="feature-item"><div class="checkmark"></div><span class="feature-text">Secure Transactions</span></div>
+          <div class="feature-item"><div class="checkmark"></div><span class="feature-text">Real-Time Analytics</span></div>
+        </div>
+
+        <div class="contact-section" id="contact-sections">
+          <div class="phone-section">
+            <div class="phone-icon"></div>
+            <div class="phone-details">
+              <span class="phone-label">Call Us Now</span>
+              <span class="phone-number">7330638274</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scrolling marquee words -->
+  <div class="scrolling-container">
+    <div class="scrolling-text">
+      <span class="text-item">IT SOLUTIONS <span class="star">✦</span></span>
+      <span class="text-item">SOFTWARE DEVELOPMENT<span class="star">✦</span></span>
+      <span class="text-item">DIGITAL MARKETING <span class="star">✦</span></span>
+      <span class="text-item">APP DEVELOPMENT <span class="star">✦</span></span>
+      <span class="text-item">AI DEVELOPMENT <span class="star">✦</span></span>
+    </div>
+  </div>
+
+  <!-- ======= Converted: Services Section ======= -->
+  <section class="section-pad " style="background:#fff;">
+    <div class="mw-7xl">
+      <div class="top-flex-row">
+        <h2 class="section-h2">5+ Years of Delivering Custom <span class="text-orange">IT Solutions</span> Services.</h2>
+        
+      </div>
+
+      <div class="services-grid">
+        <div class="svc-card card-hover-effect">
+          <div class="icon-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+          </div>
+          <h3 class="svc-title">Web Development</h3>
+          <p class="svc-desc">Web development is the comprehensive process of building and maintaining websites and web applications.</p>
+        </div>
+
+        <div class="svc-card card-hover-effect">
+          <div class="icon-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1v-3.25M7 16h10a2 2 0 002-2v-6a2 2 0 00-2-2H7a2 2 0 00-2 2v6a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="svc-title">UI/UX Design</h3>
+          <p class="svc-desc">UI/UX Design is the critical bridge between a web developer's code and a user's satisfaction</p>
+        </div>
+
+        <div class="svc-card card-hover-effect">
+          <div class="icon-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 018.618 3.04A12.002 12.002 0 005.474 12c.576 4.67 3.65 8.615 7.526 9.857.975-.333 1.905-.769 2.766-1.3l.033.022.033-.022c.861-.53 1.791-.966 2.766-1.3C18.88 20.615 21.954 16.67 22.526 12a12.002 12.002 0 00-4.908-4.016z" />
+            </svg>
+          </div>
+          <h3 class="svc-title">Artificial Intelligence</h3>
+          <p class="svc-desc">AI is the theory and development of computer systems capable of performing tasks that require human intelligence</p>
+        </div>
+
+        <div class="svc-card card-hover-effect">
+          <div class="icon-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.82 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.82 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.82-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.82-3.31 2.37-2.37z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="svc-title">DevOps Services</h3>
+          <p class="svc-desc">This methodology is a set of practices that combines software development (Dev) and IT operations.</p>
+        </div>
+
+        <div class="svc-card card-hover-effect">
+          <div class="icon-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 14v6m-3-3h6M6 10h2a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v2a2 2 0 002 2zm10 0h2a2 2 0 002-2V6a2 2 0 00-2-2h-2a2 2 0 00-2 2v2a2 2 0 002 2zM6 20h2a2 2 0 002-2v-2a2 2 0 00-2-2H6a2 2 0 00-2 2v2a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="svc-title">CMS Development</h3>
+          <p class="svc-desc">It focuses on simplifying the entire website lifecycle, from initial design to ongoing content updates and management.</p>
+        </div>
+
+        <div class="svc-card card-hover-effect">
+          <div class="icon-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="svc-title">App Development</h3>
+          <p class="svc-desc">Mobile App Development, is the process of creating software applications that run on mobile devices.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Converted: Digital Solutions Split ======= -->
+  <section class="section-pad bg-light">
+    <h2 class="big-h2">We Make The Most Creative <span class="text-orange">Digital Solutions.</span></h2>
+    <div class="mw-7xl">
+      <span class="eyebrow" style="display:block; margin-bottom:0.5rem; color:var(--vcloud-orange); letter-spacing:0.1em;"></span>
+      <div class="split-grid">
+        <div class="order-left">
+          
+          <div class="img-figure">
+            <img src="./img/team collaboration.jpg" alt="VcloudNxpert Team Collaboration">
+          </div>
+        </div>
+        <div class="order-right stacked">
+          <div>
+            <h3>Expertise &amp; Specialization</h3>
+            <p>Our global marketing expertise, advanced supply chain technology &amp; customized SEO solutions will help you analyze, develop.</p>
+          </div>
+          <div>
+            <h3>Cutting-Edge Technology</h3>
+            <p>Our global marketing expertise, advanced supply chain technology &amp; customized SEO solutions will help you analyze, develop.</p>
+          </div>
+          <div>
+            <h3>Security &amp; Risk Management</h3>
+            <p>Our global marketing expertise, advanced supply chain technology &amp; customized SEO solutions will help you analyze, develop.</p>
+          </div>
+          <div>
+            <h3>Scalability &amp; Flexibility</h3>
+            <p>Our global marketing expertise, advanced supply chain technology &amp; customized SEO solutions will help you analyze, develop.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Converted: Steps ======= -->
+  <section id="sections-pad" class="section-pad" style="background:#fff;">
+    <div class="mw-7xl center">
+      <span class="eyebrow" style="display:block; margin-bottom:0.1rem; color:var(--vcloud-orange); letter-spacing:0.1em;"></span>
+      <h2 class="big-title">4 Simple Steps to Success</h2>
+
+      <div  class="steps-row">
+        <div id="step-1" class="step-col" onclick="showStep(1)">
+          <div class="step-pill step-icon active">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+            </svg>
+          </div>
+          <span class="step-span step-label active">Step 1</span>
+        </div>
+
+        <div id="step-2" class="step-col" onclick="showStep(2)">
+          <div class="step-pill step-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+          </div>
+          <span class="step-span step-label">Step 2</span>
+        </div>
+
+        <div id="step-3" class="step-col" onclick="showStep(3)">
+          <div class="step-pill step-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1v-3.25M7 16h10a2 2 0 002-2v-6a2 2 0 00-2-2H7a2 2 0 00-2 2v6a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <span class="step-span step-label">Step 3</span>
+        </div>
+
+        <div id="step-4" class="step-col" onclick="showStep(4)">
+          <div class="step-pill step-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.82 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.82 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.82-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.82-3.31 2.37-2.37z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <span class="step-span step-label">Step 4</span>
+        </div>
+      </div>
+
+      <div id="step-detail-box" class="detail-box"></div>
+    </div>
+  </section>
+
+  <!-- ======= Converted: Customers ======= -->
+  <section class="section-pad" style="background:#fff;">
+    <div class="mw-7xl">
+      <div class="split-grid" style="align-items:center;">
+        <div style="padding-right: 2.5rem;">
+          <span class="eyebrow" style="display:block; margin-bottom:0.5rem; color:var(--vcloud-orange); letter-spacing:0.1em;"></span>
+          <h2 class="big-h2">We Have Worked With <span class="text-orange">50+ Happy Customers</span></h2>
+          <p class="text-xl" style="color:#4b5563; margin-bottom:2rem;">Join our growing list today!</p>
+          <a href="#contact-main">
+              <button class="btn-orange" style="display:inline-flex;">
+            Let's Talk
+            <svg xmlns="http://www.w3.org/2000/svg" class="btn-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </button>
+          </a>  
+        </div>
+
+        <div class="customers-grid">
+          <div class="customer-box"><img src="./img/hitachi logo.png" alt=""></div>
+          <div class="customer-box"><img src="./img/aig hospitals.jpeg" alt=""></div>
+          <div class="customer-box"><img src="./img/bpoc logo.jpeg" alt=""></div>
+          <div class="customer-box"><img src="./img/Shreyas logo.png" alt=""></div>
+          <div class="customer-box"><img src="./img/swiggy logo.png" alt=""></div>
+          <div class="customer-box"><img src="./img/tata logo.png" alt=""></div>
+          <div class="customer-box"><img src="./img/sproutQ logo.png" alt=""></div>
+          <div class="customer-box"><img src="./img/company logo.png" alt=""></div>
+          <div class="customer-box"><img src="./img/justdial logo.png" alt=""></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech specialisation / carousel / testimonials / contact / CTA / footer (unchanged structurally) -->
+  <section class="hero-intro fade-left">
+    <div class="container">
+      <small class="eyebrow"></small>
+      <h1>Our Technology Specialisation</h1>
+      <p class="lead">
+        Our technology specialists empower individuals and businesses by
+        designing tailored solutions using cutting-edge technologies. We
+        drive innovation and deliver future-ready developments that cater to
+        the evolving needs of various industries.
+      </p>
+    </div>
+  </section>
+
+  <section class="carousel-section">
+    <div class="container">
+      <div class="carousel">
+        <button class="arrow prev" id="prev" aria-label="Previous">&lt;</button>
+        <div class="track-wrap">
+          <ul class="track" id="track">
+            <li class="slide"><img src="./images/pic1.jpg" alt="Team Member 1" /></li>
+            <li class="slide"><img src="./images/pic2.png" alt="Team Member 2" /></li>
+            <li class="slide"><img src="./images/pic3.jpg" alt="Team Member 3" /></li>
+            <li class="slide"><img src="./images/pic4.jpg" alt="Team Member 4" /></li>
+            <li class="slide"><img src="./images/pic5.jpg" alt="Team Member 5" /></li>
+          </ul>
+        </div>
+        <button class="arrow next" id="next" aria-label="Next">&gt;</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="section testimonials fade-left">
+    <div class="container">
+      <small class="eyebrow"></small>
+      <h2>What Our Customers Are Saying</h2>
+      <p class="lead">Our approach helps individuals and businesses achieve reliable and scalable solutions.</p>
+      <div class="cards">
+        <article class="card testimonial-card">
+          <div class="rating-and-avatar">
+            <img class="avatar" src="./img/ceo.jpg" alt="ceo" />
+            <div class="rating">★★★★★</div>
+          </div>
+          <p class="quote">Working with VCloudNxpert has been a game-changer for our business. Their team delivered a custom software solution.</p>
+          <h4><strong>Durga Prasad</strong></h4> 
+          <span class="muted">— Founder &amp; CEO</span>
+        </article>
+        <article class="card testimonial-card">
+          <div class="rating-and-avatar">
+            <img class="avatar" src="./img/manager.jpg" alt="manager" />
+            <div class="rating">★★★★★</div>
+          </div>
+          <p class="quote">VCloudNxpert provided us with innovative solutions that transformed our operations.</p>
+          <h4><strong>Varsha Nandini</strong></h4>
+          <span class="muted">— Manager</span>
+        </article>
+        <article class="card testimonial-card">
+          <div class="rating-and-avatar">
+            <img class="avatar" src="./img/developer.jpg" alt="developer" />
+            <div class="rating">★★★★★</div>
+          </div>
+          <p class="quote">From consultation to final delivery, VCloudNxpert demonstrated professionalism and reliability.</p>
+          <h4><strong>Vijay Kumar</strong></h4>
+          <span class="muted">— Web Developer</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact-main" class="section contact-main fade-left">
+    <div class="container contact-grid">
+      <div class="contact-left">
+        <small class="eyebrow"></small>
+        <h2>Book A Free IT Consultation</h2>
+        <p class="lead">Fill your details and we'll call you for a free consultation.</p>
+        <div class="contact-info">
+          <div class="info-row">
+            <div class="icon"><i class="fas fa-envelope"></i></div>
+            <div><div class="label">Email</div><div class="value">info@vcloudnxpert.com</div></div>
+          </div>
+          <div class="info-row">
+            <div class="icon"><i class="fas fa-phone"></i></div>
+            <div><div class="label">Phone</div><div class="value">+91-7330638274</div></div>
+          </div>
+          <div class="info-row">
+            <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div class="label">Hyderabad</div>
+              <div class="value">Arunodhaya colony, VIP Hills,Silicon Valley, Madhapur, Hyderabad - 500081.</div>
+            </div>
+          </div>
+        </div>
+        <div class="map-wrap">
+            <div id="map-container"></div>
+
+            <a href="#" target="_blank" class="view-larger-map"
+              >View interactive map</a
+            >
+          </div>
+      </div>
+
+      <div class="contact-right">
+        <form class="contact-form">
+          <input type="text" placeholder="Name" required />
+          <input type="email" placeholder="Email" required />
+          <input type="tel" placeholder="Phone" />
+          <input type="text" placeholder="Your Company Name" />
+          <textarea placeholder="Write Your Message Here"></textarea>
+          <button type="submit" class="btn btn-send-request">Send Request</button>
+        </form>
+      </div>
+    </div>
+  </section>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <section class="cta project-section fade-left">
+    <div class="container cta-inner">
+      <div class="cta-left">
+        <h2>Have Any Projects In Your Mind ?</h2>
+        <p>We are ready to turn your ideas into scalable cloud and AI-powered solutions.</p>
+        <div class="cta-actions">
+          <a class="btn outline" href="./contact.html">Let's Discuss Your Project →</a>
+          <div class="contact-section" id="contact-sections">
+          <div class="phone-section">
+            <div class="phone-icon"></div>
+            <div class="phone-details">
+              <span class="phone-label">Call Us Now</span>
+              <span class="phone-number">7330638274</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      </div>
+      <div class="cta-right">
+        <img src="./img/customersupport.jpg" alt="support hero" />
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="./index.html">
+          <img src="./images/logo-new.png" alt="VCloudNxpert Logo" class="footer-logo" />
+        </a>
+        <p>VCloudNxpert is a pioneering force in software development and technology services, transforming ideas into impactful solutions.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="./index.html">Home</a>
+        <a href="./about.html">About Us</a>
+        <a href="./contact.html">Contact Us</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact No</h4>
+        <div class="value">+91-7330638274</div>
+        <h4>Email Id</h4>
+        <div class="value">info@vcloudnxpert.com</div>
+      </div>
+      <div class="footer-locations">
+        <h4>India</h4>
+        <strong>Hyderabad</strong>
+        <p>Arunodhaya colony, VIP Hills,Silicon Valley, Madhapur, Hyderabad - 500081.</p>
+        <strong>Bangalore</strong>
+        <p>2nd floor, Munireddy layout, Lakshmi naryana colony, Bangalore - 560068.</p>
+      </div>
+    </div>
+    <div class="copyright">© <span id="year"></span> VCloudNxpert — All rights reserved.</div>
+    <h4 class="establish" style="margin-left: 500px; margin-top: 18px;">Delivering innovative IT solutions since 2021.</h4>
+  </footer>
+
+
+  <script>
+    const slides = [
+      {
+        title: 'Smart IT Solutions For <br>Smarter Businesses',
+        desc: 'Empowering organizations worldwide with resilient strategies for proactive dominance — driving digital transformation through innovation and expert insight.'
+      },
+      {
+        title: 'Transforming Ideas<br>Into IT Solutions',
+        desc: 'Provide world wide survival strategies to ensure proactive domination at the end of the day fueling digital transformation with expert solutions.'
+      }
+    ];
+    let currentBg = 0;
+    function showBg(n) {
+      for(let i=1;i<=3;i++) { document.getElementById('bg'+i).classList.remove('active'); }
+      document.getElementById('bg'+n).classList.add('active');
+      let idx = (n-1)%slides.length;
+      document.getElementById('hero-title').innerHTML = slides[idx].title;
+      document.getElementById('hero-desc').innerHTML = slides[idx].desc;
+      currentBg = idx;
+      let hi = document.getElementById('hero-inner');
+      hi.classList.remove('active');
+      setTimeout(()=>hi.classList.add('active'), 120);
+    }
+    function nextBg(){ let n = ((currentBg+1)%slides.length)+1; showBg(n);}
+    function prevBg(){ let n = ((currentBg+slides.length-1)%slides.length)+1; showBg(n);}
+    setInterval(nextBg, 7000);
+    window.onload = ()=>{ showBg(1); };
+
+    function showTab(tabName) {
+      const contents = document.querySelectorAll('.tab-content');
+      contents.forEach(content => { content.classList.remove('active'); });
+      const buttons = document.querySelectorAll('.tab-button');
+      buttons.forEach(button => { button.classList.remove('active'); });
+      document.getElementById(tabName).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    const stepData = {
+      1: {
+        title: "Step 1: Planning and Requirement Analysis",
+        features: [
+          { title: "Define The Project Scope", description: "This step ensures a comprehensive approach to delivering IT solutions, addressing both the technical and user aspects of the project." },
+          { title: "Gather Requirements", description: "This step ensures a comprehensive approach to delivering IT solutions, addressing both the technical and user aspects of the project." },
+          { title: "Create A Project Timeline", description: "This step ensures a comprehensive approach to delivering IT solutions, addressing both the technical and user aspects of the project." },
+          { title: "Develop A Project Budget", description: "This step ensures a comprehensive approach to delivering IT solutions, addressing both the technical and user aspects of the project." },
+        ]
+      },
+      2: {
+        title: "Step 2: Design and Wireframing",
+        features: [
+          { title: "Wireframing", description: "This step ensure a comprehensive approach to delivering IT solutions, addressing both the technical and user aspects of the project." },
+          { title: "UI/UX Design", description: "This step ensure a comprehensive approach to delivering IT solutions, addressing both the technical and user aspects of the project." },
+          { title: "Prototyping", description: "This step ensure a comprehensive approach to delivering IT solutions, addressing both the technical and user aspects of the project." },
+          { title: "Client Feedback", description: "This step ensure a comprehensive approach to delivering IT solutions, addressing both the technical and user aspects of the project." },
+        ]
+      },
+      3: {
+        title: "Step 3: Development and Implementation",
+        features: [
+          { title: "Front-End Development", description: "This step ensure a comprehensive approach to delivering IT solutions, addressing both the technical and user aspects of the project." },
+          { title: "Back-End Development", description: "This step ensure a comprehensive approach to delivering IT solutions, addressing both the technical and user aspects of the project." },
+          { title: "Integrate Features", description: "This step ensure a comprehensive approach to delivering IT solutions, addressing both the technical and user aspects of the project." },
+          { title: "Version Control", description: "This step ensure a comprehensive approach to delivering IT solutions, addressing both the technical and user aspects of the project." },
+        ]
+      },
+      4: {
+        title: "Step 4: Testing, Deployment, and Maintenance",
+        features: [
+          { title: "Testing", description: "This step ensure a comprehensive approach to delivering IT solutions, addressing both the technical and user aspects of the project." },
+          { title: "Deployment", description: "This step ensure a comprehensive approach to delivering IT solutions, addressing both the technical and user aspects of the project." },
+          { title: "Maintenance", description: "This step ensure a comprehensive approach to delivering IT solutions, addressing both the technical and user aspects of the project." },
+          { title: "Ongoing Support", description: "This step ensure a comprehensive approach to delivering IT solutions, addressing both the technical and user aspects of the project." },
+        ]
+      }
+    };
+
+    const detailBox = document.getElementById('step-detail-box');
+
+    function renderDetailBox(stepNumber) {
+      const data = stepData[stepNumber];
+      if (!data) return '';
+      const featuresHtml = data.features.map(feature => `
+        <div class="detail-item">
+          <svg xmlns="http://www.w3.org/2000/svg" class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" style="color: var(--vcloud-orange);" />
+          </svg>
+          <div>
+            <p class="item-title">${feature.title}</p>
+            <p class="item-desc">${feature.description}</p>
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <h3 class="detail-title">${data.title}</h3>
+        <div class="detail-grid">
+          ${featuresHtml}
+        </div>
+      `;
+    }
+
+    window.showStep = function(stepNumber) {
+      document.querySelectorAll('.step-icon').forEach(icon => icon.classList.remove('active'));
+      document.querySelectorAll('.step-span').forEach(span => span.classList.remove('active'));
+
+      const activeIcon = document.querySelector(`#step-${stepNumber} .step-icon`);
+      const activeSpan = document.querySelector(`#step-${stepNumber} .step-span`);
+      if (activeIcon) activeIcon.classList.add('active');
+      if (activeSpan) activeSpan.classList.add('active');
+
+      detailBox.innerHTML = renderDetailBox(stepNumber);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => { showStep(1); });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    /* Carousel JS */
+    const track = document.getElementById("track");
+    const slides2 = Array.from(track.children);
+    const slideCount = slides2.length;
+    const prev = document.getElementById("prev");
+    const next = document.getElementById("next");
+    const clonesBefore = slides2.slice(-3).map((s) => s.cloneNode(true));
+    const clonesAfter = slides2.slice(0, 3).map((s) => s.cloneNode(true));
+    clonesBefore.forEach((c) => track.insertBefore(c, track.firstChild));
+    clonesAfter.forEach((c) => track.appendChild(c));
+    const allSlides = Array.from(track.children);
+    const totalSlides = allSlides.length;
+    const visibleSlides = 3;
+    let index = 3;
+    function updateTransform(withTransition = true) {
+      track.style.transition = withTransition ? "transform 0.6s ease" : "none";
+      track.style.transform = `translateX(-${(index * 100) / visibleSlides}%)`;
+    }
+    next.addEventListener("click", () => {
+      index++;
+      updateTransform();
+      if (index >= totalSlides - visibleSlides) {
+        setTimeout(() => { index = 3; updateTransform(false); }, 600);
+      }
+    });
+    prev.addEventListener("click", () => {
+      index--;
+      updateTransform();
+      if (index < 3) {
+        setTimeout(() => { index = totalSlides - visibleSlides - 1; updateTransform(false); }, 600);
+      }
+    });
+    updateTransform(false);
+    let interval = setInterval(() => next.click(), 3500);
+    const carouselEl = document.querySelector(".carousel");
+    carouselEl.addEventListener("mouseenter", () => clearInterval(interval));
+    carouselEl.addEventListener("mouseleave", () => { interval = setInterval(() => next.click(), 3500); });
+
+    /* Fade-in */
+    const items = document.querySelectorAll(".fade-left");
+    const obs = new IntersectionObserver(
+      (entries) => { entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("visible"); }); },
+      { threshold: 0.18 }
+    );
+    items.forEach((i) => obs.observe(i));
+  </script>
+  <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Light basemap + nicer defaults
+        const map = L.map("map-container", {
+          zoomControl: false,
+          scrollWheelZoom: false, // prevents accidental zoom while scrolling the page
+          minZoom: 3,
+          maxZoom: 19,
+        });
+
+        L.tileLayer(
+          "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+          {
+            attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
+          }
+        ).addTo(map);
+
+        L.control.zoom({ position: "bottomright" }).addTo(map);
+
+        // Offices (Hyderabad coords set near VIP Hills / Jain Sadguru Image’s Capital Park)
+        const offices = [
+          {
+            name: "Hyderabad Office",
+            lat: 17.4468215734866,
+            lng: 78.38620427236935,
+            zoomLevel: 16,
+            address:
+              "Arunodhaya colony, VIP Hills,Silicon Valley, Madhapur, Hyderabad - 500081",
+          },
+          {
+            name: "Bengaluru Office",
+            lat: 12.9352,
+            lng: 77.6247,
+            zoomLevel: 15,
+            address:
+              "2nd floor, Munireddy Layout, Lakshmi Narayana Colony, Bengaluru - 560068",
+          },
+          {
+            name: "Andhra Pradesh Office",
+            lat: 16.5062,
+            lng: 80.648,
+            zoomLevel: 13,
+            address: "Pioneer Sankar Shantiniketan,Balaji Nagar, Siripuram, Visakhapatnam, Andrapradesh - 530003",
+          },
+        ];
+
+        const redIcon = new L.Icon({
+          iconUrl:
+            "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png",
+          shadowUrl:
+            "https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png",
+          iconSize: [25, 41],
+          iconAnchor: [12, 41],
+          popupAnchor: [1, -34],
+          shadowSize: [41, 41],
+        });
+
+        const group = L.featureGroup().addTo(map);
+
+        offices.forEach((office) => {
+          const marker = L.marker([office.lat, office.lng], {
+            icon: redIcon,
+          }).addTo(group);
+
+          // Permanent label (name) above the marker
+          marker
+            .bindTooltip(office.name, {
+              permanent: true,
+              direction: "top",
+              offset: [0, -36],
+            })
+            .openTooltip();
+
+          // Popup holds the full address
+          marker.bindPopup(`<b>${office.name}</b><br>${office.address}`);
+
+          // HOVER: show address only; no zoom
+          marker.on("mouseover", () => marker.openPopup());
+          marker.on("mouseout", () => marker.closePopup());
+
+          // CLICK: zoom to this office and show popup
+          marker.on("click", () => {
+            map.flyTo([office.lat, office.lng], office.zoomLevel, {
+              animate: true,
+              duration: 0.8,
+            });
+            marker.openPopup();
+          });
+        });
+
+        // Fit to all markers initially
+        map.fitBounds(group.getBounds().pad(0.25));
+      });
+    </script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Find the "Free Consultation" button by its ID
+        const consultationButton = document.getElementById('hero-btn');
+        
+        // Find the consultation form section by its ID
+        const consultationForm = document.getElementById('contact-main');
+
+        // Add a click event to the button
+        if (consultationButton && consultationForm) {
+          consultationButton.addEventListener('click', function(e) {
+            e.preventDefault(); // Stop any default action
+            
+            // Smoothly scroll to the form
+            consultationForm.scrollIntoView({
+              behavior: 'smooth'
+            });
+          });
+        }
+      });
+    </script>
+
+</body>
+</html>

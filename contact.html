@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VCloudNxpert - Contact Us</title>
+    <link rel="stylesheet" href="contactstyless.css" />
+    <link rel="stylesheet" href="./assets/css/index.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./assets/css/index.css">
+    <style>
+      /* map  */
+
+       #map-container {
+        width: 100%;
+        height: 360px;
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        border: 1px solid #eee;
+      }
+      .map-wrap {
+        margin-top: 12px;
+      }
+      .leaflet-tooltip {
+        font-weight: 600;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 4px 8px;
+      }
+      .view-larger-map {
+        display: inline-block;
+        margin-top: 8px;
+        text-decoration: underline;
+      }
+      /* header  */
+      /* --- CSS Variables for Easy Customization --- */
+      header {
+        position: relative;
+        --logo-width: 200px;
+        --top-bar-height: 38px;
+        --main-bar-padding-y: 12px;
+        --main-bar-padding-x: 20px;
+        --curve-radius: 20px;
+
+        --main-bar-content-height: 40px;
+        --total-header-height: calc(
+          var(--top-bar-height) + 2 * var(--main-bar-padding-y) +
+            var(--main-bar-content-height)
+        );
+
+        --orange-color: #f5821f; /* Changed to match page exactly */
+        --logo-radius: 8px;
+        overflow: visible;
+        background-color: transparent;
+      }
+
+      /* --- Top Bar Styling (Orange Color) --- */
+      .top-header {
+        background-color: var(--orange-color);
+        color: white;
+        font-size: 14px;
+
+        margin-left: var(--logo-width);
+        width: calc(100% - var(--logo-width));
+
+        position: relative;
+        z-index: 5;
+        height: var(--top-bar-height);
+        display: flex;
+        align-items: center;
+      }
+
+      /* Pseudo-element to create the negative space curve cut-out */
+      .top-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: calc(var(--curve-radius) * -1);
+        width: var(--curve-radius);
+        height: var(--curve-radius);
+
+        background-color: var(--orange-color);
+        border-top-right-radius: var(--curve-radius);
+        z-index: 4;
+      }
+
+      .top-header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding-left: calc(var(--curve-radius) + 10px);
+        padding-right: var(--main-bar-padding-x);
+        position: relative;
+        z-index: 6;
+      }
+
+      .contact-info {
+        display: flex;
+        gap: 20px;
+      }
+
+      .contact-info a,
+      .contact-info span {
+        color: white;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .contact-info a i,
+      .contact-info span i {
+        margin-right: 8px;
+      }
+
+      .social-icons {
+        display: flex;
+        gap: 15px;
+      }
+
+      .social-icons a {
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+      }
+
+      /* --- Main Header Styling (White Bar) --- */
+      .main-header {
+        background-color: #ffffff;
+        padding: var(--main-bar-padding-y) 0;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+
+        margin-left: var(--logo-width);
+        width: calc(100% - var(--logo-width));
+
+        position: relative;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        min-height: var(--main-bar-content-height);
+      }
+
+      .main-header-content {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        width: 100%;
+      }
+
+      /* --- Info Block (Absolutely Positioned) --- */
+      .header-addons {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+
+        display: flex;
+        gap: 40px;
+        padding-left: var(--main-bar-padding-x);
+        z-index: 6;
+        line-height: 1;
+      }
+
+      .info-block {
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+      }
+
+      .info-block strong {
+        font-size: 17px;
+        font-weight: bold;
+        color: var(--orange-color);
+        /* CRITICAL FIX: Increased line height to create necessary vertical space */
+        line-height: 1.25;
+        display: block;
+      }
+
+      .info-block small {
+        font-size: 11px;
+        color: #666;
+        /* CRITICAL FIX: Increased line height to create necessary vertical space */
+        line-height: 1.25;
+        display: block;
+      }
+
+      /* --- ABSOLUTELY POSITIONED LOGO CONTAINER --- */
+      .logo {
+        position: absolute;
+        top: 0;
+        left: 0;
+        background-color: #ffffff;
+
+        width: var(--logo-width);
+        height: var(--total-header-height);
+
+        z-index: 10;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        font-size: 24px;
+        font-weight: bold;
+        color: #1a4175;
+        text-decoration: none;
+
+        border-top-left-radius: var(--logo-radius);
+      }
+
+      /* --- Navigation Menu Styling --- */
+      .nav-container {
+        display: flex;
+        align-items: center;
+        margin-left: auto;
+        padding-right: var(--main-bar-padding-x);
+      }
+
+      .nav-menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        gap: 30px;
+        align-items: center;
+      }
+
+      /* Parent list item for dropdown to manage hover state */
+      .nav-menu > li {
+        list-style: none;
+        height: var(--main-bar-content-height);
+        display: flex;
+        align-items: center;
+        position: relative;
+        z-index: 15;
+        padding-bottom: 2px;
+      }
+
+      .nav-menu > li > a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+        font-size: 14px;
+        transition: color 0.3s;
+        white-space: nowrap;
+
+        position: relative;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        line-height: 1.1;
+        padding-bottom: 0;
+        padding-top: 5px;
+        padding-right: 15px;
+      }
+
+      .nav-menu > li > a i {
+        font-size: 20px;
+        margin-bottom: 2px;
+        color: var(--orange-color);
+      }
+
+      .nav-menu > li > a:hover {
+        color: #1a4175;
+      }
+
+      .nav-menu > li > a:hover i {
+        color: #1a4175;
+      }
+
+      /* Dropdown Arrow Styling */
+      .nav-menu > li > a.dropdown::after {
+        content: "\f078";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        font-size: 9px;
+        color: #333;
+
+        position: absolute;
+        top: 50%;
+        right: 0;
+        transform: translateY(-50%);
+        line-height: 1;
+      }
+
+      .nav-menu > li:hover > a.dropdown::after {
+        color: #1a4175;
+      }
+
+      /* --- Dropdown Menu Styles --- */
+      .dropdown-menu {
+        list-style: none;
+        padding: 10px 0;
+        margin: 0;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 240px;
+        background-color: #fff;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        z-index: 20;
+        border-radius: 4px;
+        display: none;
+        white-space: nowrap;
+      }
+
+      /* Show the dropdown on hover of the parent list item */
+      .nav-menu > li:hover .dropdown-menu {
+        display: block;
+      }
+
+      .dropdown-menu li {
+        list-style: none;
+        padding: 0;
+        height: auto;
+        display: block;
+        position: relative;
+      }
+
+      .dropdown-menu li a {
+        padding: 8px 20px;
+        display: block;
+        text-decoration: none;
+        color: #333;
+        font-size: 14px;
+        font-weight: normal;
+        line-height: 1.2;
+        transition: background-color 0.2s, color 0.2s;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 8px;
+        padding-right: 20px;
+      }
+
+      .dropdown-menu li a:hover {
+        background-color: #f5f5f5;
+        color: var(--orange-color);
+      }
+
+      /* Sub-menu styling for nested dropdowns */
+      .dropdown-menu li:hover .sub-menu {
+        display: block;
+      }
+
+      .sub-menu {
+        list-style: none;
+        padding: 10px 0;
+        margin: 0;
+        position: absolute;
+        top: 0;
+        left: 100%;
+        min-width: 200px;
+        background-color: #fff;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        z-index: 21;
+        border-radius: 4px;
+        display: none;
+        white-space: nowrap;
+      }
+
+      .sub-menu li a {
+        padding: 8px 20px;
+        display: block;
+        text-decoration: none;
+        color: #333;
+        font-size: 14px;
+        font-weight: normal;
+        line-height: 1.2;
+        transition: background-color 0.2s, color 0.2s;
+      }
+
+      .sub-menu li a:hover {
+        background-color: #f5f5f5;
+        color: var(--orange-color);
+      }
+
+      /* Arrow for sub-menu items */
+      .dropdown-menu li.has-submenu > a::after {
+        content: "\f054";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        font-size: 10px;
+        color: #333;
+        position: absolute;
+        top: 50%;
+        right: 10px;
+        transform: translateY(-50%);
+      }
+
+      .dropdown-menu li.has-submenu > a:hover::after {
+        color: var(--orange-color);
+      }
+
+      /* --- Call to Action Button Styling --- */
+      .cta-button {
+        background-color: var(--orange-color);
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 4px;
+        transition: background-color 0.3s;
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+        margin-left: 20px;
+        font-size: 14px;
+        height: 40px;
+        box-sizing: border-box;
+      }
+
+      .cta-button:hover {
+        background-color: #ff8c00;
+      }
+
+      .cta-button i {
+        margin-left: 10px;
+      }
+
+      /* Main content area styling */
+      .page-content {
+        background-color: #ffffff;
+        min-height: 500px;
+        padding: 20px;
+        margin-top: 0;
+      }
+    .top-header .contact-info {
+       display: flex !important;
+       align-items: center !important;
+       gap: 5rem !important; /* increase if you want more space */
+      }
+    </style>
+  </head>
+  <body>
+      <header>
+<div class="orange-bar" style="justify-content: center; align-items: center;">
+<div class="top-bar-content">
+<div class="contact-section">
+<a href="#" class="contact-item">
+<i class="fas fa-map-marker-alt"></i>
+<span>Hyderabad</span>
+</a>
+<a href="mailto:info@VcloudNxpert.com" class="contact-item">
+<i class="fas fa-envelope"></i>
+<span>info@VcloudNxpert.com</span>
+</a>
+<span class="contact-item">
+<i class="fas fa-phone-alt"></i>
+<span>+91-7330638274</span>
+</span>
+</div>
+<div class="social-section">
+<a href="#" class="social-item"><i class="fab fa-linkedin-in"></i></a>
+<a href="#" class="social-item"><i class="fa-brands fa-instagram"></i></a>
+<a href="#" class="social-item"><i class="fab fa-facebook-f"></i></a>
+</div>
+</div>
+</div>
+
+<div class="header-main">
+<div class="logo-section">
+<a href="./index.html">
+<img src="./img/logo-new.png" alt="VCloudNxpert Logo">
+</a>
+</div>
+
+<div class="info-blocks">
+<div class="info-block">
+<span class="info-title">Industry<br>Standard</span>
+<span class="info-subtitle">ISO/IEC 27001:2022</span>
+</div>
+<div class="info-block">
+<span class="info-title">Trusted By</span>
+<span class="info-subtitle">50+<br>Enterprises</span>
+</div>
+</div>
+
+<div class="nav-area">
+<nav class="main-nav">
+<div class="nav-item">
+<a href="./index.html" class="nav-link">
+<i class="fas fa-home"></i><span>Home</span>
+</a>
+</div>
+
+<div class="nav-item">
+<a href="./about.html" class="nav-link">
+<i class="fas fa-users"></i><span>About Us</span>
+</a>
+</div>
+
+<div class="nav-item">
+<a href="#" class="nav-link dropdown">
+<i class="fas fa-briefcase"></i><span>Services</span>
+</a>
+<ul class="dropdown-menu">
+<li class="dropdown-item">
+<a href="#" class="dropdown-link has-submenu">IT Services</a>
+<ul class="submenu">
+<li><a href="./software.html" class="submenu-link">Software Development</a></li>
+<li><a href="./Artificialintelligence.html" class="submenu-link">Artificial Intelligence</a></li>
+<li><a href="./Web Development.html" class="submenu-link">Web Development</a></li>
+<li><a href="./UI/UX Design.html" class="submenu-link">UI/UX Design</a></li>
+<li><a href="./CMS Development.html" class="submenu-link">CMS Development</a></li>
+<li><a href="./DevOps Services.html" class="submenu-link">DevOps Services</a></li>
+<li><a href="./IT Support Services.html" class="submenu-link">IT Support Services</a></li>
+<li><a href="./Quality Assurance.html" class="submenu-link">Quality Assurance</a></li>
+</ul>
+</li>
+<li class="dropdown-item">
+<a href="#" class="dropdown-link has-submenu">NON-IT Services</a>
+<ul class="submenu">
+<li><a href="./Production.html" class="submenu-link">Project Management</a></li>
+<li><a href="./BusinessAnalyst.html" class="submenu-link">Business Analysis</a></li>
+<li><a href="./Digital Marketing.html" class="submenu-link">Digital Marketing</a></li>
+<li><a href="./Content Creation.html" class="submenu-link">Content Creation</a></li>
+<li><a href="./Brand Strategy.html" class="submenu-link">Brand Strategy</a></li>
+<li><a href="./Market Research.html" class="submenu-link">Market Research</a></li>
+<li><a href="./Business Consulting.html" class="submenu-link">Business Consulting</a></li>
+<li><a href="./Process Optimization.html" class="submenu-link">Process Optimization</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<div class="nav-item">
+<a href="#" class="nav-link dropdown">
+<i class="fas fa-industry"></i><span>Industries</span>
+</a>
+<ul class="dropdown-menu">
+<li class="dropdown-item"><a href="./Financial Services.html" class="dropdown-link">Financial Services</a></li>
+<li class="dropdown-item"><a href="./Health Care.html" class="dropdown-link">Health Care</a></li>
+<li class="dropdown-item"><a href="./Education.html" class="dropdown-link">Education</a></li>
+<li class="dropdown-item"><a href="./Automotive.html" class="dropdown-link">Automotive</a></li>
+<li class="dropdown-item"><a href="./Logistics.html" class="dropdown-link">Logistics</a></li>
+<li class="dropdown-item"><a href="./Media & Entertainment.html" class="dropdown-link">Media & Entertainment</a></li>
+<li class="dropdown-item"><a href="./Legal Industry.html" class="dropdown-link">Legal Industry</a></li>
+<li class="dropdown-item"><a href="./Cyber Security.html" class="dropdown-link">Cyber Security</a></li>
+<li class="dropdown-item"><a href="./Telecom.html" class="dropdown-link">Telecom</a></li>
+<li class="dropdown-item"><a href="./Real Estate.html" class="dropdown-link">Real Estate</a></li>
+</ul>
+</div>
+
+<div class="nav-item">
+<a href="./contact.html" class="nav-link">
+<i class="fas fa-headset"></i><span>Contact Us</span>
+</a>
+</div>
+</nav>
+
+<a href="./contact.html" class="cta-btn">
+<span>Let's Talk</span>
+<i class="fas fa-arrow-right"></i>
+</a>
+</div>
+</div>
+</header>
+    
+
+    <section id="contact-hero" class="section contact-hero">
+      <div class="container">
+        <h1>Contact Us</h1>
+      </div>
+    </section>
+
+    <section id="contact-main" class="section contact-main fade-left">
+      <div class="container contact-grid">
+        <div class="contact-left">
+          <small class="eyebrow">[ Free Consultation ]</small>
+          <h2>Book A Free IT Consultation</h2>
+          <p class="lead">
+            Fill your details and we'll call you for a free consultation.
+          </p>
+          <div class="contact-info">
+            <div class="info-row">
+              <div class="icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <div class="label">Email</div>
+                <div class="value">info@vcloudnxpert.com</div>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="icon"><i class="fas fa-phone"></i></div>
+              <div>
+                <div class="label">Phone</div>
+                <div class="value">+91-7330638274</div>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div>
+                <div class="label">Hyderabad</div>
+                <div class="value">
+                  Jain sadguru image's capital park , VIP Hills, Jaihind
+                  Enclave, Madhapur, Hyderabad - 500081.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="map-wrap">
+            <div id="map-container"></div>
+
+            <a href="#" target="_blank" class="view-larger-map"
+              >View interactive map</a
+            >
+          </div>
+          <!-- <div class="map-wrap">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.319524584218!2d78.37527637500366!3d17.44318350170044!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcbd091e7790757%3A0x6d9f92e5c8e3e4a2!2sJain%20Sadguru%20Images%20Capital%20Park!5e0!3m2!1sen!2sin!4v1700800000000!5m2!1sen!2sin"
+              width="100%"
+              height="300"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+            <a
+              href="https://maps.app.goo.gl/your-hyderabad-map-link"
+              target="_blank"
+              class="view-larger-map"
+              >View larger map</a
+            >
+          </div> -->
+        </div>
+
+        <div class="contact-right">
+          <form class="contact-form">
+            <input type="text" placeholder="Name" required />
+            <input type="email" placeholder="Email" required />
+            <input type="tel" placeholder="Phone" />
+            <input type="text" placeholder="Your Company Name" />
+            <textarea placeholder="Write Your Message Here"></textarea>
+            <button type="submit" class="btn btn-send-request">
+              Send Request
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <section id="locations" class="section locations">
+      <div class="container">
+        <div class="location-group">
+          <h3>India</h3>
+          <div class="location-details">
+            <div>
+              <h4>Hyderabad</h4>
+              <p>
+                Jain sadguru image's capital park 303B, VIP Hills, Jaihind
+                Enclave, Madhapur, Hyderabad - 500081.
+              </p>
+            </div>
+            <div>
+              <h4>Bengaluru</h4>
+              <p>
+                2nd floor, Munireddy layout, Lakshmi naryana colony, Bangalore -
+                560068.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <hr class="location-divider" />
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img
+            src="./images/logo-new.png"
+            alt="VCloudNxpert Logo"
+            class="footer-logo"
+          />
+          <p>
+            VCloudNxpert is a pioneering force in software development and
+            technology services, transforming ideas into impactful solutions.
+          </p>
+          <!-- <a href="#" class="btn btn-view-more"
+            >View More <i class="fas fa-arrow-right"></i
+          ></a> -->
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="./index.html">Home</a>
+          <a href="./about.html">About Us</a>
+          <a href="./contact.html">Contact Us</a>
+        </div>
+        <div class="footer-links">
+          <h4>Industries</h4>
+          <a href="#">Financial Services</a>
+          <a href="#">Health Care</a>
+          <a href="#">Education</a>
+        </div>
+        <div class="footer-contact-info">
+          <h4>Contact No</h4>
+          <div class="value">+91-7330638274</div>
+          <h4>Email Id</h4>
+          <div class="value">support@vcloudnxpert.com</div>
+        </div>
+        <div class="footer-locations-col">
+          <h4>India</h4>
+          <strong>Hyderabad</strong>
+          <p>
+            Jain sadguru image's capital park 303B, VIP Hills, Jaihind Enclave,
+            Madhapur, Hyderabad - 500081.
+          </p>
+          <strong>Bangalore</strong>
+          <p>
+            2nd floor, Munireddy layout, Lakshmi naryana colony, Bangalore -
+            560068.
+          </p>
+        </div>
+      </div>
+      <div class="copyright">
+        © <span id="year"></span> VCloudNxpert — All rights reserved.
+      </div>
+      <h4 style="margin-left: 500px; margin-top: 18px;">Delivering innovative IT solutions since 2021.</h4>
+      <button id="scrollToTopBtn" class="scroll-to-top-btn" title="Go to top">
+        <i class="fas fa-arrow-up"></i>
+      </button>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const scrollToTopBtn = document.getElementById("scrollToTopBtn");
+      window.onscroll = function () {
+        if (
+          document.body.scrollTop > 100 ||
+          document.documentElement.scrollTop > 100
+        ) {
+          scrollToTopBtn.style.display = "block";
+        } else {
+          scrollToTopBtn.style.display = "none";
+        }
+      };
+      scrollToTopBtn.onclick = function () {
+        document.body.scrollTop = 0;
+        document.documentElement.scrollTop = 0;
+      };
+
+      const faders = document.querySelectorAll(".fade-left");
+      const appearOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+      const appearOnScroll = new IntersectionObserver(function (
+        entries,
+        appearOnScroll
+      ) {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            return;
+          } else {
+            entry.target.classList.add("visible");
+            appearOnScroll.unobserve(entry.target);
+          }
+        });
+      },
+      appearOptions);
+
+      faders.forEach((fader) => {
+        appearOnScroll.observe(fader);
+      });
+
+      document.querySelectorAll(".dropdown > a").forEach((item) => {
+        item.addEventListener("click", function (e) {
+          e.preventDefault(); // Prevent default link behavior
+          this.parentElement.classList.toggle("active");
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        document.querySelectorAll(".dropdown.active").forEach((dropdown) => {
+          if (!dropdown.contains(e.target)) {
+            dropdown.classList.remove("active");
+          }
+        });
+      });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Light basemap + nicer defaults
+        const map = L.map("map-container", {
+          zoomControl: false,
+          scrollWheelZoom: false, // prevents accidental zoom while scrolling the page
+          minZoom: 3,
+          maxZoom: 19,
+        });
+
+        L.tileLayer(
+          "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+          {
+            attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
+          }
+        ).addTo(map);
+
+        L.control.zoom({ position: "bottomright" }).addTo(map);
+
+        // Offices (Hyderabad coords set near VIP Hills / Jain Sadguru Image’s Capital Park)
+        const offices = [
+          {
+            name: "Hyderabad Office",
+            lat: 17.4468215734866,
+            lng: 78.38620427236935,
+            zoomLevel: 16,
+            address:
+              "Jain Sadguru Image’s Capital Park, VIP Hills, Jaihind Enclave, Madhapur, Hyderabad - 500081",
+          },
+          {
+            name: "Bengaluru Office",
+            lat: 12.9352,
+            lng: 77.6247,
+            zoomLevel: 15,
+            address:
+              "2nd floor, Munireddy Layout, Lakshmi Narayana Colony, Bengaluru - 560068",
+          },
+          {
+            name: "Andhra Pradesh Office",
+            lat: 16.5062,
+            lng: 80.648,
+            zoomLevel: 13,
+            address: "Vijayawada area office",
+          },
+        ];
+
+        const redIcon = new L.Icon({
+          iconUrl:
+            "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png",
+          shadowUrl:
+            "https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png",
+          iconSize: [25, 41],
+          iconAnchor: [12, 41],
+          popupAnchor: [1, -34],
+          shadowSize: [41, 41],
+        });
+
+        const group = L.featureGroup().addTo(map);
+
+        offices.forEach((office) => {
+          const marker = L.marker([office.lat, office.lng], {
+            icon: redIcon,
+          }).addTo(group);
+
+          // Permanent label (name) above the marker
+          marker
+            .bindTooltip(office.name, {
+              permanent: true,
+              direction: "top",
+              offset: [0, -36],
+            })
+            .openTooltip();
+
+          // Popup holds the full address
+          marker.bindPopup(`<b>${office.name}</b><br>${office.address}`);
+
+          // HOVER: show address only; no zoom
+          marker.on("mouseover", () => marker.openPopup());
+          marker.on("mouseout", () => marker.closePopup());
+
+          // CLICK: zoom to this office and show popup
+          marker.on("click", () => {
+            map.flyTo([office.lat, office.lng], office.zoomLevel, {
+              animate: true,
+              duration: 0.8,
+            });
+            marker.openPopup();
+          });
+        });
+
+        // Fit to all markers initially
+        map.fitBounds(group.getBounds().pad(0.25));
+      });
+    </script>
+  </body>
+</html>
